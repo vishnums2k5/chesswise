@@ -11,7 +11,7 @@
 ### Day 1
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Initial kick-off sketch:_
+Initial kick-off sketch:
 `[Browser Client / Next.js] <---> [Supabase Auth & DB] <---> [BullMQ + Redis] <---> [Stockfish Worker]`
 Need to ensure we don't block web request threads with heavy engine computation. A serverless function will time out if Stockfish runs for 20 seconds. Decoupling from Day 1 is mandatory.
 **Tasks Carried Out Today:**
@@ -32,7 +32,7 @@ Need to ensure we don't block web request threads with heavy engine computation.
 ### Day 2
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_PRD Structure:_
+PRD Structure:
 Problem Statement -> Target User Personas (1000-1800 Elo) -> Core Value Proposition -> Functional Requirements (MoSCoW) -> Non-Functional Requirements.
 Remember: Mentor emphasized evidence-grounded coaching. No hallucinated moves.
 **Tasks Carried Out Today:**
@@ -53,7 +53,7 @@ Remember: Mentor emphasized evidence-grounded coaching. No hallucinated moves.
 ### Day 3
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_MoSCoW Matrix:_
+MoSCoW Matrix:
 
 - Must Have: Auth, 2D/3D Board, PGN Import, Stockfish worker, Tactic tagger, SM-2 Daily Gym.
 - Should Have: Game-scoped RAG chat, Whisper Coach, Skill radar.
@@ -76,7 +76,7 @@ _MoSCoW Matrix:_
 ### Day 4
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Mentor Review Notes:_
+Mentor Review Notes:
 Mentor highlighted three concerns:
 
 1. Feasibility of running deep Stockfish on free serverless tiers.
@@ -101,7 +101,7 @@ Mentor highlighted three concerns:
 ### Day 5
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Monorepo Layout:_
+Monorepo Layout:
 
 ```
 apps/
@@ -134,7 +134,7 @@ packages/
 ### Day 6
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Tooling rules:_
+Tooling rules:
 
 - Prettier on commit via Husky + lint-staged.
 - ESLint 9 flat config for Next.js and TypeScript.
@@ -156,7 +156,7 @@ _Tooling rules:_
 ### Day 7
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_GitHub Actions CI workflow:_
+GitHub Actions CI workflow:
 `PR -> Lint -> Typecheck -> Unit Tests (Vitest) -> Build Web -> Build Worker`
 Fast fail if any package fails type checking.
 **Tasks Carried Out Today:**
@@ -177,7 +177,7 @@ Fast fail if any package fails type checking.
 ### Day 8
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Database Entities:_
+Database Entities:
 `User` -> `Game` (1:N)
 `Game` -> `MoveAnalysis` (1:N)
 `MoveAnalysis` -> `TacticalPuzzle` (1:1)
@@ -202,7 +202,7 @@ _Database Entities:_
 ### Day 9
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Supabase Cloud Connection:_
+Supabase Cloud Connection:
 Direct connection string vs Transaction Connection pooler (Port 6543 vs Port 5432).
 Prisma migrations require direct connection (Port 5432), while runtime Next.js serverless functions use pooler (Port 6543) via PgBouncer.
 **Tasks Carried Out Today:**
@@ -223,7 +223,7 @@ Prisma migrations require direct connection (Port 5432), while runtime Next.js s
 ### Day 10
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Supabase Auth Flow:_
+Supabase Auth Flow:
 `Client -> Supabase Auth -> JWT in HTTP-only Cookie -> Next.js Middleware -> Server Components`
 Need database user trigger or auto-upsert in Prisma when a new auth user signs up.
 **Tasks Carried Out Today:**
@@ -244,7 +244,7 @@ Need database user trigger or auto-upsert in Prisma when a new auth user signs u
 ### Day 11
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Chess Engine Strategy:_
+Chess Engine Strategy:
 Two approaches:
 
 1. WebAssembly Stockfish in browser (WASM) for zero-latency client play.
@@ -268,7 +268,7 @@ Two approaches:
 ### Day 12
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_UCI Parser State Machine:_
+UCI Parser State Machine:
 
 ```
 Client: uci -> Engine: id ... uciok
@@ -295,7 +295,7 @@ Client: go depth 18 -> Engine: info depth 18 score cp 42 pv ... bestmove e2e4
 ### Day 13
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Chess rules engine:_
+Chess rules engine:
 Use `chess.js` under the hood in `@chesswise/chess-core` to validate moves, generate legal candidate moves, and track game over conditions (checkmate, stalemate, 50-move rule, threefold repetition).
 **Tasks Carried Out Today:**
 
@@ -315,7 +315,7 @@ Use `chess.js` under the hood in `@chesswise/chess-core` to validate moves, gene
 ### Day 14
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Stockfish WASM on Web:_
+Stockfish WASM on Web:
 Web Workers require SharedArrayBuffer for multi-threading. Vercel headers need:
 `Cross-Origin-Opener-Policy: same-origin`
 `Cross-Origin-Embedder-Policy: require-corp`
@@ -338,7 +338,7 @@ Must verify how this affects external avatar images or Lichess CDN assets.
 ### Day 15
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Game Persistence Architecture:_
+Game Persistence Architecture:
 When a play game concludes, client should emit game state to backend API `/api/games/import` to automatically persist PGN, opponent name, and result, then return `gameId` for one-click analysis.
 **Tasks Carried Out Today:**
 
@@ -358,7 +358,7 @@ When a play game concludes, client should emit game state to backend API `/api/g
 ### Day 16
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Redis Queue Setup:_
+Redis Queue Setup:
 Redis connection: Upstash Redis vs Local Redis.
 BullMQ requires standard Redis with atomic Lua scripting support. Upstash HTTP API does not support full BullMQ commands; need standard Redis instance or self-hosted Redis container for local dev.
 **Tasks Carried Out Today:**
@@ -379,7 +379,7 @@ BullMQ requires standard Redis with atomic Lua scripting support. Upstash HTTP A
 ### Day 17
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Worker Job Pipeline:_
+Worker Job Pipeline:
 `Job arrives with gameId -> Fetch PGN from DB -> Parse moves into FEN array -> For each move: run Stockfish -> Compute eval delta -> Save MoveAnalysis -> Update Game status`
 **Tasks Carried Out Today:**
 
@@ -399,7 +399,7 @@ _Worker Job Pipeline:_
 ### Day 18
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Centipawn Loss & Quality Classification:_
+Centipawn Loss & Quality Classification:
 Standard chess notation threshold:
 
 - `cpLoss <= -150`: Brilliant (`!!`)
@@ -425,7 +425,7 @@ Standard chess notation threshold:
 ### Day 19
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Accuracy Formula:_
+Accuracy Formula:
 How to compute accuracy percentage from centipawn loss?
 Chess.com formula uses harmonic mean of win probability deltas:
 $Win\% = \frac{50 + 50 \times (2 / (1 + \exp(-0.00368208 \times cp)) - 1)}{1}$
@@ -448,7 +448,7 @@ Accuracy $= 103.1668 \times \exp(-0.04354 \times \Delta Win\%) - 3.1669$
 ### Day 20
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_End of Sprint 1 Checkpoint:_
+End of Sprint 1 Checkpoint:
 Architecture, Monorepo, Database, Auth, Core Chess Engine, and Asynchronous Worker Pipeline are all live!
 Tomorrow: Start on the deterministic Tactic Classifier.
 **Tasks Carried Out Today:**
@@ -469,7 +469,7 @@ Tomorrow: Start on the deterministic Tactic Classifier.
 ### Day 21
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Tactic Classifier Requirements:_
+Tactic Classifier Requirements:
 Why deterministic classification?
 If we ask an LLM "What tactic happened?", it might hallucinate a knight fork when it was actually a pin. We MUST detect forks, pins, and skewers algorithmically using board geometry before calling the LLM!
 **Tasks Carried Out Today:**
@@ -490,7 +490,7 @@ If we ask an LLM "What tactic happened?", it might hallucinate a knight fork whe
 ### Day 22
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Knight & Pawn Fork Algorithm:_
+Knight & Pawn Fork Algorithm:
 For a moved piece on square $S$:
 Inspect all ray/step attacks from $S$.
 If count of attacked opponent pieces (with value >= piece value or unprotected) >= 2 -> Tag as `FORK`!
@@ -512,7 +512,7 @@ If count of attacked opponent pieces (with value >= piece value or unprotected) 
 ### Day 23
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Pin and Skewer Algorithm:_
+Pin and Skewer Algorithm:
 Ray casting along ranks, files, and diagonals from sliding pieces (Queen, Rook, Bishop).
 If Ray hits enemy piece $A$, continues, and hits enemy piece $B$ of higher value (or King):
 
@@ -535,7 +535,7 @@ If Ray hits enemy piece $A$, continues, and hits enemy piece $B$ of higher value
 ### Day 24
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Hanging Piece & Back Rank Detection:_
+Hanging Piece & Back Rank Detection:
 
 - Hanging piece: attacked by opponent with zero defenders, or number of attackers > number of defenders.
 - Back-rank mate: King trapped on 1st or 8th rank behind friendly pawns, attacked by enemy Rook/Queen along back rank with no escape squares.
@@ -556,7 +556,7 @@ _Hanging Piece & Back Rank Detection:_
 ### Day 25
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Classifier Stress Testing:_
+Classifier Stress Testing:
 Need to test against real grandmaster and amateur games from Lichess open database to benchmark false positive and false negative rates.
 **Tasks Carried Out Today:**
 
@@ -576,7 +576,7 @@ Need to test against real grandmaster and amateur games from Lichess open databa
 ### Day 26
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_PGN Parser Integration:_
+PGN Parser Integration:
 PGN files contain header tags (`[Event ...]`, `[White ...]`) followed by movetext (`1. e4 e5 2. Nf3 Nc6`).
 Corrupted PGNs with comments `{[%clk 0:03:00]}` or recursive variations `(2... d6)` must be sanitized.
 **Tasks Carried Out Today:**
@@ -597,7 +597,7 @@ Corrupted PGNs with comments `{[%clk 0:03:00]}` or recursive variations `(2... d
 ### Day 27
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Lichess & Chess.com Public APIs:_
+Lichess & Chess.com Public APIs:
 
 - Chess.com API: `https://api.chess.com/pub/player/{username}/games/{YYYY}/{MM}`
 - Lichess API: `https://lichess.org/api/games/user/{username}` (NDJSON stream)
@@ -619,7 +619,7 @@ _Lichess & Chess.com Public APIs:_
 ### Day 28
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Defensive Queue Fallback:_
+Defensive Queue Fallback:
 What if Redis is temporarily down or Vercel can't reach Upstash?
 We shouldn't drop the user's game import request!
 Solution: Save game in PostgreSQL with status `QUEUED`. When worker wakes up, it polls pending `QUEUED` records!
@@ -641,7 +641,7 @@ Solution: Save game in PostgreSQL with status `QUEUED`. When worker wakes up, it
 ### Day 29
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Game Report Data Model:_
+Game Report Data Model:
 Frontend needs:
 
 - Accuracy scores (overall, opening, middlegame, endgame)
@@ -664,7 +664,7 @@ Frontend needs:
 ### Day 30
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Halfway Milestone Review (Day 30):_
+Halfway Milestone Review (Day 30):
 Core Engine, Worker Pipeline, Tactic Classifier, and Import Architecture are complete and robust.
 Next focus: Integrating Generative AI for grounded coaching explanations without hallucinations.
 **Tasks Carried Out Today:**
@@ -685,7 +685,7 @@ Next focus: Integrating Generative AI for grounded coaching explanations without
 ### Day 31
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Grounded AI Philosophy:_
+Grounded AI Philosophy:
 Rule 1: The LLM must NEVER calculate chess moves. Stockfish calculates moves.
 Rule 2: The LLM must NEVER assess who is winning. Stockfish assesses evaluation.
 Rule 3: The LLM's sole role is to translate structured JSON into intuitive strategic and cognitive lessons.
@@ -707,7 +707,7 @@ Rule 3: The LLM's sole role is to translate structured JSON into intuitive strat
 ### Day 32
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Zod Output Validation:_
+Zod Output Validation:
 
 ```typescript
 const CoachExplanationSchema = z.object({
@@ -738,7 +738,7 @@ If the LLM returns invalid JSON or hallucinated move notation, Zod rejects it!
 ### Day 33
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Google Gemini API Integration:_
+Google Gemini API Integration:
 Using `@google/generative-ai` with `gemini-1.5-flash` (and later upgrading to `gemini-2.5-flash`).
 Gemini offers high rate limits and fast structured JSON generation via `responseMimeType: "application/json"`.
 **Tasks Carried Out Today:**
@@ -759,7 +759,7 @@ Gemini offers high rate limits and fast structured JSON generation via `response
 ### Day 34
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Multi-Provider Architecture (BYOK):_
+Multi-Provider Architecture (BYOK):
 Users should be able to supply their own API keys:
 
 1. Google AI Studio (Gemini)
@@ -784,7 +784,7 @@ Users should be able to supply their own API keys:
 ### Day 35
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Audit Trail & Decision Logging:_
+Audit Trail & Decision Logging:
 PRD Feature F-014 requires an immutable audit trail of analysis parameters, model versions, prompt templates, and user overrides.
 Create table `AuditLog`:
 `id, gameId, ply, modelVersion, promptVersion, engineDepth, userOverride, createdAt`
@@ -806,7 +806,7 @@ Create table `AuditLog`:
 ### Day 36
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_RAG Architecture for Game Chat:_
+RAG Architecture for Game Chat:
 When a user asks: "Why couldn't I play 24. Be3?",
 we must retrieve:
 
@@ -833,7 +833,7 @@ we must retrieve:
 ### Day 37
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Streaming Chat Responses:_
+Streaming Chat Responses:
 Using Vercel AI SDK or standard Server-Sent Events (SSE) `ReadableStream` to stream LLM tokens to the frontend chat panel.
 Time to first token (TTFT) should be under 1 second.
 **Tasks Carried Out Today:**
@@ -854,7 +854,7 @@ Time to first token (TTFT) should be under 1 second.
 ### Day 38
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Global Historical RAG Research:_
+Global Historical RAG Research:
 Feature F-016: Vector embeddings across a user's entire game history using `pgvector`.
 Store embeddings of blunder summaries:
 `"Blundered queen to knight fork on c7 in Sicilian Defense"`
@@ -877,7 +877,7 @@ Allows user to ask: "What is my biggest weakness in the Sicilian?"
 ### Day 39
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Socratic Hint Ladder Logic:_
+Socratic Hint Ladder Logic:
 Grandmasters don't spoil answers; they ask guiding questions in 3 tiers:
 
 - Tier 1 (Theme): "Notice the alignment of White's Queen and Rook on the open f-file..."
@@ -900,7 +900,7 @@ Grandmasters don't spoil answers; they ask guiding questions in 3 tiers:
 ### Day 40
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Sprint 2 Review & Quality Audit:_
+Sprint 2 Review & Quality Audit:
 Grounded AI explanations, multi-provider BYOK architecture, Zod validation, RAG chat, and Socratic hint generators are all fully functional.
 Next focus: Spaced Repetition (SM-2) engine and Daily Training Gym.
 **Tasks Carried Out Today:**
@@ -921,7 +921,7 @@ Next focus: Spaced Repetition (SM-2) engine and Daily Training Gym.
 ### Day 41
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_SuperMemo-2 (SM-2) Algorithm:_
+SuperMemo-2 (SM-2) Algorithm:
 Mathematical formula for spaced repetition:
 $EF' = EF + (0.1 - (5 - q) \times (0.08 + (5 - q) \times 0.02))$
 $EF$ minimum $= 1.3$.
@@ -948,7 +948,7 @@ If response quality $q < 3$: reset $n = 0$, $I = 1$ day!
 ### Day 42
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Blunder-to-Puzzle Pipeline:_
+Blunder-to-Puzzle Pipeline:
 Every move in `MoveAnalysis` where `quality == 'BLUNDER' || quality == 'MISTAKE'` and `tacticMotif != null`:
 Extract FEN one ply prior -> Target move = engine best move -> Create `TacticalPuzzle` record with initial $EF = 2.5$, interval = 0, due date = today!
 **Tasks Carried Out Today:**
@@ -969,7 +969,7 @@ Extract FEN one ply prior -> Target move = engine best move -> Create `TacticalP
 ### Day 43
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Daily Training Queue API:_
+Daily Training Queue API:
 Endpoint: `GET /api/puzzles`
 Query:
 `WHERE userId = :id AND dueDate <= NOW() ORDER BY dueDate ASC LIMIT 10`
@@ -992,7 +992,7 @@ If due puzzles < 5: Fill remainder with weakest-skill category puzzles!
 ### Day 44
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Skill Radar Calculation:_
+Skill Radar Calculation:
 Dynamic vector:
 
 - Opening Proficiency: % of moves matching book / accuracy in plies 1-20
@@ -1017,7 +1017,7 @@ Dynamic vector:
 ### Day 45
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Streak & XP Gamification:_
+Streak & XP Gamification:
 Streak logic:
 If `lastTrainedDate == today - 1`: streak++
 If `lastTrainedDate == today`: do nothing (already maintained)
@@ -1041,7 +1041,7 @@ Award level-ups at every 100 XP threshold ($Level = \lfloor XP / 100 \rfloor + 1
 ### Day 46
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Opening Repertoire Architecture:_
+Opening Repertoire Architecture:
 Opening repertoire represented as a directed tree graph of moves:
 `Root (startpos) -> 1. e4 (White) -> 1... e5 (Black) -> 2. Nf3 (White) ...`
 Store nodes with move, FEN, comment, and whether it belongs to White or Black repertoire.
@@ -1063,7 +1063,7 @@ Store nodes with move, FEN, comment, and whether it belongs to White or Black re
 ### Day 47
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Repertoire Guardian Divergence Engine:_
+Repertoire Guardian Divergence Engine:
 When an imported game is analyzed:
 Compare played moves against the user's saved opening tree.
 At the exact move where played move != repertoire move:
@@ -1086,7 +1086,7 @@ Emit `RepertoireDivergence` alert: "You deviated from your prep on move 7... Be7
 ### Day 48
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Mirror Bot Configuration:_
+Mirror Bot Configuration:
 Feature F-020: Mirror Bot simulates the user's own tactical blind spots!
 How?
 Query user's blunder database: if user frequently misses knight forks or plays passive French Defense lines, configure engine personality to test those exact motifs!
@@ -1108,7 +1108,7 @@ Query user's blunder database: if user frequently misses knight forks or plays p
 ### Day 49
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Coach Dashboard API:_
+Coach Dashboard API:
 Feature F-021: Coaches need to inspect student profiles, review blunder distributions, and assign custom homework puzzle decks.
 Table `StudentCoach`: `coachId, studentId, status ('PENDING', 'ACTIVE')`.
 **Tasks Carried Out Today:**
@@ -1129,7 +1129,7 @@ Table `StudentCoach`: `coachId, studentId, status ('PENDING', 'ACTIVE')`.
 ### Day 50
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Sprint 3 Review:_
+Sprint 3 Review:
 SM-2 Spaced Repetition, Daily Training Gym, Skill Radar, Opening Repertoire Guardian, Mirror Bot, and Coach Dashboard are all live on the backend!
 Next phase: Supporting Ravindra on the 3D WebGL board and client-side BYOK security architecture.
 **Tasks Carried Out Today:**
@@ -1150,7 +1150,7 @@ Next phase: Supporting Ravindra on the 3D WebGL board and client-side BYOK secur
 ### Day 51
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D WebGL Technical Support:_
+3D WebGL Technical Support:
 Ravindra is implementing the 3D WebGL board using Three.js and React Three Fiber.
 From the backend/systems side:
 We need optimized GLTF asset serving, correct MIME types, and fast CDN caching for Staunton piece 3D models.
@@ -1172,7 +1172,7 @@ We need optimized GLTF asset serving, correct MIME types, and fast CDN caching f
 ### Day 52
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Audio Sound FX Integration:_
+Audio Sound FX Integration:
 Authentic chess sound effects make a huge psychological difference:
 `move.mp3`, `capture.mp3`, `check.mp3`, `castle.mp3`, `game-end.mp3`.
 Must be low-latency Web Audio API or pre-loaded HTML5 Audio objects!
@@ -1194,7 +1194,7 @@ Must be low-latency Web Audio API or pre-loaded HTML5 Audio objects!
 ### Day 53
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_BYOK Client Architecture (Part 1):_
+BYOK Client Architecture (Part 1):
 User request: Allow users to bring their own API keys (Gemini, OpenAI, OpenRouter) and store them securely on the browser side (`localStorage`) with dual database synchronization!
 Why?
 Gives users 100% privacy and unmetered AI usage at zero subscription cost!
@@ -1216,7 +1216,7 @@ Gives users 100% privacy and unmetered AI usage at zero subscription cost!
 ### Day 54
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_BYOK Request Headers (Part 2):_
+BYOK Request Headers (Part 2):
 How to pass browser-stored keys to serverless API routes without exposing them in URLs?
 Use custom HTTP request headers:
 `x-user-api-key: <key>`
@@ -1241,7 +1241,7 @@ Server route extracts headers, verifies key with provider, and streams response!
 ### Day 55
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Key Security & Encryption at Rest:_
+Key Security & Encryption at Rest:
 For keys synchronized to the PostgreSQL database:
 Never store plaintext API keys in the DB!
 Use AES-256-GCM symmetric encryption with a server-side master key (`ENCRYPTION_KEY`).
@@ -1263,7 +1263,7 @@ Use AES-256-GCM symmetric encryption with a server-side master key (`ENCRYPTION_
 ### Day 56
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Gemini 2.5 Flash Migration:_
+Gemini 2.5 Flash Migration:
 Google announced deprecation of older Gemini 1.5/2.0 experimental endpoints in favor of production `gemini-2.5-flash`.
 Must update model identifiers and verify JSON schema compatibility.
 **Tasks Carried Out Today:**
@@ -1284,7 +1284,7 @@ Must update model identifiers and verify JSON schema compatibility.
 ### Day 57
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Render Deployment Blueprint for Worker:_
+Render Deployment Blueprint for Worker:
 Vercel serverless functions have a 60s hard timeout and cannot run long-lived child processes.
 Solution: Deploy `apps/analysis-worker` as a persistent background service on Render (`render.yaml`).
 **Tasks Carried Out Today:**
@@ -1305,7 +1305,7 @@ Solution: Deploy `apps/analysis-worker` as a persistent background service on Re
 ### Day 58
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Worker Memory Optimization:_
+Worker Memory Optimization:
 Stockfish processes can consume hundreds of megabytes of RAM if transposition hash tables aren't bounded.
 On Render 512MB free tier, unbounded RAM will trigger Out-Of-Memory (OOM) SIGKILL!
 Fix: Set UCI `setoption name Hash value 32` (limit hash to 32MB).
@@ -1327,7 +1327,7 @@ Fix: Set UCI `setoption name Hash value 32` (limit hash to 32MB).
 ### Day 59
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Move Number Stepper Calculation Fix:_
+Move Number Stepper Calculation Fix:
 Bug report from testing:
 In game reports, ply 44 was displaying as "Move 44" instead of "Move 22...".
 Formula: White move $= \lfloor ply / 2 \rfloor + 1$; Black move $= \lfloor ply / 2 \rfloor + 1$ with ellipsis!
@@ -1349,7 +1349,7 @@ Formula: White move $= \lfloor ply / 2 \rfloor + 1$; Black move $= \lfloor ply /
 ### Day 60
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Opening Line Move Order Fix:_
+Opening Line Move Order Fix:
 Bug investigation:
 When parsing opening variations from PGN, transposition lines were sorting by alphabetical move names instead of chronological ply sequence!
 Result: "1. e4 e5 2. Nf3 Nc6" was rendering out of order!
@@ -1371,7 +1371,7 @@ Result: "1. e4 e5 2. Nf3 Nc6" was rendering out of order!
 ### Day 61
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_UI/UX SaaS Redesign Support:_
+UI/UX SaaS Redesign Support:
 Teammate Ravindra is leading the full UI makeover using the `ui-ux-pro-max` Obsidian & Gold design system.
 My responsibility: Ensure all backend APIs and server components provide the exact data structures needed for high-performance rendering.
 **Tasks Carried Out Today:**
@@ -1392,7 +1392,7 @@ My responsibility: Ensure all backend APIs and server components provide the exa
 ### Day 62
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D Stage Layout & Coordinates:_
+3D Stage Layout & Coordinates:
 Assisted Ravindra with the 3D board stage:
 The 3D canvas container needed full square aspect ratio preservation without overflowing on laptop screens.
 Backend: verify orientation-aware coordinates (`a`-`h`, `1`-`8`) invert properly when player flips board to Black!
@@ -1414,7 +1414,7 @@ Backend: verify orientation-aware coordinates (`a`-`h`, `1`-`8`) invert properly
 ### Day 63
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Automated Test Suite Expansion:_
+Automated Test Suite Expansion:
 Before final deployment, expand unit test coverage across all packages to guarantee zero regressions:
 
 - `@chesswise/chess-core`: utils, tactics, glyphs
@@ -1438,7 +1438,7 @@ Before final deployment, expand unit test coverage across all packages to guaran
 ### Day 64
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Vercel Build Optimization:_
+Vercel Build Optimization:
 Vercel build was warning about `@valkey/valkey-glide` optional dependency in BullMQ and Prisma client generation.
 Fix: Add `postinstall: "prisma generate"` and configure `serverExternalPackages: ["bullmq", "ioredis"]` in `next.config.ts`.
 **Tasks Carried Out Today:**
@@ -1459,7 +1459,7 @@ Fix: Add `postinstall: "prisma generate"` and configure `serverExternalPackages:
 ### Day 65
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Landing Page Technical Architecture:_
+Landing Page Technical Architecture:
 Ravindra designed a world-class landing page with hero previews, FAQ accordions, and comparison matrices.
 Backend requirement:
 Server Component `page.tsx` must inspect auth session instantly without layout flash, rendering personalized CTAs ("Go to Dashboard" vs "Start Training Free").
@@ -1481,7 +1481,7 @@ Server Component `page.tsx` must inspect auth session instantly without layout f
 ### Day 66
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Cross-Browser & Device Testing:_
+Cross-Browser & Device Testing:
 Test all critical workflows on Chrome, Firefox, Safari, and iOS Safari:
 
 1. Practice game play in 2D and 3D
@@ -1507,7 +1507,7 @@ Test all critical workflows on Chrome, Firefox, Safari, and iOS Safari:
 ### Day 67
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Performance & Security Audit:_
+Performance & Security Audit:
 Lighthouse audit targets:
 
 - Performance: > 90
@@ -1532,7 +1532,7 @@ Lighthouse audit targets:
 ### Day 68
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Database Backup & Disaster Recovery:_
+Database Backup & Disaster Recovery:
 Before production sign-off:
 Set up automated database backup procedures in Supabase.
 Verify schema restore from scratch using `prisma db push` and seed scripts.
@@ -1554,7 +1554,7 @@ Verify schema restore from scratch using `prisma db push` and seed scripts.
 ### Day 69
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_API Rate Limiting & Abuse Prevention:_
+API Rate Limiting & Abuse Prevention:
 Protect public endpoints (`/api/chat`, `/api/games/import`) against DDoS or runaway cost spikes:
 Implement in-memory sliding window rate limiter for unauthenticated requests.
 **Tasks Carried Out Today:**
@@ -1575,7 +1575,7 @@ Implement in-memory sliding window rate limiter for unauthenticated requests.
 ### Day 70
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Documentation & Code Cleanup:_
+Documentation & Code Cleanup:
 Remove all temporary test files, debug console logs, and unused experimental scripts.
 Ensure README provides complete local setup instructions for future contributors.
 **Tasks Carried Out Today:**
@@ -1596,7 +1596,7 @@ Ensure README provides complete local setup instructions for future contributors
 ### Day 71
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Final Production Deployment Verification:_
+Final Production Deployment Verification:
 Live URL: `https://chesswise-web.vercel.app`
 Worker URL: Render background service
 Perform complete live end-to-end smoke test on production environment!
@@ -1618,7 +1618,7 @@ Perform complete live end-to-end smoke test on production environment!
 ### Day 72
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_User Feedback & Usability Testing:_
+User Feedback & Usability Testing:
 Conducted live usability sessions with 3 club chess players (1200–1650 Elo):
 Feedback was overwhelmingly positive!
 Players particularly praised the Socratic hint ladder: "It forced me to think instead of just staring at an engine line I don't understand."
@@ -1640,7 +1640,7 @@ Players particularly praised the Socratic hint ladder: "It forced me to think in
 ### Day 73
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Technical Report Compilation:_
+Technical Report Compilation:
 Prepare final academic/technical submission documentation:
 
 - Executive Summary
@@ -1666,7 +1666,7 @@ Prepare final academic/technical submission documentation:
 ### Day 74
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_OJT Project Presentation Preparation:_
+OJT Project Presentation Preparation:
 Prepare final slide deck for academic and industry mentor panel:
 Demonstrate:
 
@@ -1692,7 +1692,7 @@ Demonstrate:
 ### Day 75
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Final OJT Reflection:_
+Final OJT Reflection:
 75 days of intensive engineering completed!
 From Day 1 blank repository to a production-grade, distributed AI chess platform with 3D WebGL graphics, asynchronous Stockfish queues, deterministic tactic tagging, SM-2 spaced repetition, and a luxury SaaS interface.
 Invaluable journey in full-stack cloud architecture, AI safety, and collaborative software engineering!

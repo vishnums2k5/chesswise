@@ -11,7 +11,7 @@
 ### Day 1
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_UI Vision Sketch:_
+UI Vision Sketch:
 A grandmaster-aesthetic study interface. Not like the cluttered, gamified ads on typical chess portals.
 Dark obsidian tones (`#0e1117`), warm gold accents (`#c9a24b`), serif headings for classical mastery, clean tabular numbers for notation.
 Everything must feel deliberate, focused, and distraction-free.
@@ -33,7 +33,7 @@ Everything must feel deliberate, focused, and distraction-free.
 ### Day 2
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_User Personas:_
+User Personas:
 
 1. "The Plateaued Club Player" (1200–1600 Elo): Knows basic openings, but blunders tactics repeatedly under time pressure. Needs active recall.
 2. "The Casual Improver" (800–1200 Elo): Overwhelmed by Stockfish lines. Needs plain-English explanations.
@@ -56,7 +56,7 @@ _User Personas:_
 ### Day 3
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Figma Wireframe Thumbnails:_
+Figma Wireframe Thumbnails:
 
 ```
 +----------------------------------------------------+
@@ -88,7 +88,7 @@ _Figma Wireframe Thumbnails:_
 ### Day 4
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Design System Tokens:_
+Design System Tokens:
 Typography:
 
 - Headings: Serif (`font-serif`, Playfair Display / Cinzel) for grandmaster gravitas.
@@ -111,7 +111,7 @@ Typography:
 ### Day 5
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Next.js 15 & Tailwind Setup:_
+Next.js 15 & Tailwind Setup:
 Next.js 15 App Router with Turbopack.
 Tailwind CSS configuration:
 Extend colors with `bg-ink`, `bg-panel`, `accent-gold`, `blunder-red`.
@@ -134,7 +134,7 @@ Set up CSS custom properties in `globals.css` with dark mode class strategy.
 ### Day 6
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Component Library Structure:_
+Component Library Structure:
 
 ```
 components/
@@ -163,7 +163,7 @@ No raw emojis for icons! Use Lucide React SVG icons everywhere.
 ### Day 7
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Sidebar Layout & Navigation:_
+Sidebar Layout & Navigation:
 Collapsible sidebar with icon + text labels:
 
 - Train & Play: Dashboard, Play AI, Play PvP, Daily Gym, Openings
@@ -187,7 +187,7 @@ Collapsible sidebar with icon + text labels:
 ### Day 8
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Annotation Glyph Component:_
+Annotation Glyph Component:
 The visual language of Chesswise:
 
 - `!!` Brilliant (Gold background, gold border, glowing glyph)
@@ -213,7 +213,7 @@ The visual language of Chesswise:
 ### Day 9
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Auth UI Screens:_
+Auth UI Screens:
 Clean login and registration cards centered in viewport.
 
 - Email / password inputs with floating labels
@@ -237,7 +237,7 @@ Clean login and registration cards centered in viewport.
 ### Day 10
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Sprint 1 UI Review:_
+Sprint 1 UI Review:
 Monorepo, Tailwind tokens, Sidebar, Nav, Annotation Glyphs, and Auth screens are all complete!
 Next sprint: The core centerpiece — the interactive 2D chessboard.
 **Tasks Carried Out Today:**
@@ -258,7 +258,7 @@ Next sprint: The core centerpiece — the interactive 2D chessboard.
 ### Day 11
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Chessboard Library Research:_
+Chessboard Library Research:
 Options:
 
 1. `react-chessboard` (v5): Popular, customizable, drag-and-drop support.
@@ -282,7 +282,7 @@ Options:
 ### Day 12
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Piece Graphic Assets:_
+Piece Graphic Assets:
 Default browser chess fonts look pixelated and low-quality.
 Need vector SVG piece sets:
 King, Queen, Rook, Bishop, Knight, Pawn for both White and Black.
@@ -305,7 +305,7 @@ Store in `apps/web/public/pieces/`.
 ### Day 13
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Legal Move Indicator Styling:_
+Legal Move Indicator Styling:
 Standard solid green dots look dated.
 Modern design:
 
@@ -328,7 +328,7 @@ Modern design:
 ### Day 14
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Pawn Promotion Modal:_
+Pawn Promotion Modal:
 When a pawn reaches the 8th rank:
 Display modal overlay with Queen, Rook, Bishop, Knight choices in player's color.
 Must be keyboard-accessible (Q, R, B, N keys) and touch-friendly!
@@ -350,7 +350,7 @@ Must be keyboard-accessible (Q, R, B, N keys) and touch-friendly!
 ### Day 15
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Move Sound Effects:_
+Move Sound Effects:
 Synchronize audio triggers with move execution:
 
 - Normal move: crisp wooden click
@@ -374,7 +374,7 @@ Synchronize audio triggers with move execution:
 ### Day 16
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Play vs AI Screen (`/play`):_
+Play vs AI Screen (`/play`):
 Layout:
 
 - Left: Opponent card (Bot avatar, Elo rating, status banner)
@@ -397,7 +397,7 @@ Layout:
 ### Day 17
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Move History & Live PGN Notation:_
+Move History & Live PGN Notation:
 Display moves in 2-column table:
 `1. e4   e5`
 `2. Nf3  Nc6`
@@ -420,7 +420,7 @@ Active move highlighted with gold background. Clicking any previous move rewinds
 ### Day 18
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Game Persistence in LocalStorage:_
+Game Persistence in LocalStorage:
 If a user accidentally refreshes their browser during move 25, they shouldn't lose their game!
 Persist active FEN, move history array, and bot difficulty in `localStorage`.
 **Tasks Carried Out Today:**
@@ -441,7 +441,7 @@ Persist active FEN, move history array, and bot difficulty in `localStorage`.
 ### Day 19
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Post-Game Analysis Trigger:_
+Post-Game Analysis Trigger:
 When the game ends (Checkmate / Stalemate / Resign):
 Show modal overlay with game result, final accuracy preview, and primary CTA: "Analyze Game & Generate Puzzles"!
 Clicking CTA automatically saves to backend and routes to `/report/[gameId]`.
@@ -463,7 +463,7 @@ Clicking CTA automatically saves to backend and routes to `/report/[gameId]`.
 ### Day 20
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Sprint 2 UI Checkpoint:_
+Sprint 2 UI Checkpoint:
 2D Chessboard, Piece SVGs, Move Dots, Promotion Modal, Audio FX, Play vs AI screen, and Game Persistence are fully functional!
 Next focus: Building the PGN Ingestion UI and the Interactive Game Report screen.
 **Tasks Carried Out Today:**
@@ -484,7 +484,7 @@ Next focus: Building the PGN Ingestion UI and the Interactive Game Report screen
 ### Day 21
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_PGN Import Screen (`/import`):_
+PGN Import Screen (`/import`):
 3 Ingestion Tabs:
 
 1. "Lichess & Chess.com Sync" (Username input + game count pills: 5, 10, 20)
@@ -508,7 +508,7 @@ _PGN Import Screen (`/import`):_
 ### Day 22
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_"My Games" Table UI:_
+"My Games" Table UI:
 Displays imported games list:
 Columns: Date, White Player, Black Player, Result, Moves, Status badge (`QUEUED`, `ANALYZING`, `ANALYSIS_COMPLETE`), Action ("View Report").
 **Tasks Carried Out Today:**
@@ -529,7 +529,7 @@ Columns: Date, White Player, Black Player, Result, Moves, Status badge (`QUEUED`
 ### Day 23
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Game Report UI Layout (`/report/[gameId]`):_
+Game Report UI Layout (`/report/[gameId]`):
 The flagship diagnostic screen!
 Top: Header with game title, accuracy ring gauges (Overall, Opening, Middlegame, Endgame).
 Middle Left: Interactive board with move scrubber.
@@ -553,7 +553,7 @@ Bottom: Chronological move card stream with blunder highlights and tactic badges
 ### Day 24
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Evaluation Swing Timeline Chart:_
+Evaluation Swing Timeline Chart:
 Plot centipawn evaluation across all plies:
 
 - Above center line (0): White advantage
@@ -577,7 +577,7 @@ Plot centipawn evaluation across all plies:
 ### Day 25
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Blunder & Mistake Card Design:_
+Blunder & Mistake Card Design:
 When a move is classified as `?` or `??`:
 Card highlights with crimson/amber border:
 
@@ -602,7 +602,7 @@ Card highlights with crimson/amber border:
 ### Day 26
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Socratic Hint Ladder UI:_
+Socratic Hint Ladder UI:
 Instead of immediately showing the solution:
 3 Expandable Hint Stages:
 
@@ -628,7 +628,7 @@ Instead of immediately showing the solution:
 ### Day 27
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Live Whisper Coach Component:_
+Live Whisper Coach Component:
 Feature F-018: A discreet, non-intrusive coaching companion during practice games.
 Sits in the right sidebar:
 "Ask for a progressive hint without spoiling the solution."
@@ -652,7 +652,7 @@ Displays progressive clue without breaking game flow!
 ### Day 28
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Game-Scoped AI Coach Chat Panel:_
+Game-Scoped AI Coach Chat Panel:
 Sidebar chat interface where users can ask conversational questions about the current game.
 Features:
 
@@ -677,7 +677,7 @@ Features:
 ### Day 29
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Interactive "What-If" Sandbox Explorer:_
+Interactive "What-If" Sandbox Explorer:
 Feature F-017: What if the user played a different move?
 Add a "What-If" toggle button on the report board:
 When active: user can make arbitrary moves on the board, and a mini in-browser Stockfish evaluates the branch line in real time!
@@ -699,7 +699,7 @@ When active: user can make arbitrary moves on the board, and a mini in-browser S
 ### Day 30
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Sprint 3 Review & Milestone Demonstration:_
+Sprint 3 Review & Milestone Demonstration:
 Game Ingestion, Game Report Screen, Eval Swing Chart, Blunder Cards, Socratic Hint Ladder, Whisper Coach, and RAG Chat Panel are all fully integrated!
 Next sprint: Daily Training Gym (SM-2) and WebGL 3D Chessboard.
 **Tasks Carried Out Today:**
@@ -720,7 +720,7 @@ Next sprint: Daily Training Gym (SM-2) and WebGL 3D Chessboard.
 ### Day 31
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Daily Training Gym UI (`/train`):_
+Daily Training Gym UI (`/train`):
 Layout:
 
 - Top: Streak counter (`🔥 5 Days`), XP bar, Due Puzzles badge (`7 Due Today`)
@@ -743,7 +743,7 @@ Layout:
 ### Day 32
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_SM-2 Rating Response Interface:_
+SM-2 Rating Response Interface:
 After solving a puzzle (or failing it):
 Display 4 Anki-style review buttons:
 
@@ -769,7 +769,7 @@ Display 4 Anki-style review buttons:
 ### Day 33
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Daily Workout Completion Screen:_
+Daily Workout Completion Screen:
 When all due puzzles in the queue are solved:
 Trigger celebratory confetti animation!
 Display summary card:
@@ -795,7 +795,7 @@ Display summary card:
 ### Day 34
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Skill Profile Radar Screen (`/profile`):_
+Skill Profile Radar Screen (`/profile`):
 Dynamic multi-axis radar chart measuring 4 core competencies:
 
 1. Opening Knowledge
@@ -821,7 +821,7 @@ Dynamic multi-axis radar chart measuring 4 core competencies:
 ### Day 35
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Opening Repertoire Explorer UI (`/openings`):_
+Opening Repertoire Explorer UI (`/openings`):
 Repertoire Tree Manager:
 
 - White Weapons vs Black Defenses tab toggle
@@ -845,7 +845,7 @@ Repertoire Tree Manager:
 ### Day 36
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D WebGL Chessboard Spike:_
+3D WebGL Chessboard Spike:
 Target: True 3D WebGL chessboard with realistic Staunton pieces, soft lighting, and orbital camera controls!
 Libraries:
 `three`
@@ -870,7 +870,7 @@ Let's build a prototype!
 ### Day 37
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D Staunton Piece Models:_
+3D Staunton Piece Models:
 Need high-quality GLTF/GLB models for all 6 chess piece types.
 Sourced professional models from `joshwrn/3d-chess`.
 Model files: `king.glb`, `queen.glb`, `rook.glb`, `bishop.glb`, `knight.glb`, `pawn.glb`.
@@ -893,7 +893,7 @@ Must scale and position them correctly on the 3D board squares!
 ### Day 38
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D Materials, Lighting & Shadows:_
+3D Materials, Lighting & Shadows:
 Plastic pieces look cheap.
 Need luxury finishes:
 
@@ -917,7 +917,7 @@ Need luxury finishes:
 ### Day 39
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D Raycasting & Move Interaction:_
+3D Raycasting & Move Interaction:
 How does a player move a piece in 3D?
 Raycasting!
 
@@ -942,7 +942,7 @@ Raycasting!
 ### Day 40
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D Piece Movement Animations:_
+3D Piece Movement Animations:
 Pieces shouldn't teleport when moved!
 They should slide or arc naturally:
 Pawn/Rook slides across board surface.
@@ -966,7 +966,7 @@ Use `@react-spring/three` or custom interpolation.
 ### Day 41
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D Camera & Orientation-Aware Coordinates:_
+3D Camera & Orientation-Aware Coordinates:
 When user clicks "Flip Board":
 Smoothly rotate camera 180 degrees around board center!
 Also ensure rank and file coordinates (`a`-`h`, `1`-`8`) render along board edges and face the active camera angle!
@@ -988,7 +988,7 @@ Also ensure rank and file coordinates (`a`-`h`, `1`-`8`) render along board edge
 ### Day 42
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Settings Screen (`/settings`):_
+Settings Screen (`/settings`):
 User needs to configure:
 
 1. User Profile: Display name, email, avatar URL
@@ -1013,7 +1013,7 @@ User needs to configure:
 ### Day 43
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_BYOK UI Component:_
+BYOK UI Component:
 Feature: Allow users to select active AI provider:
 
 - Google Gemini (Recommended · High free limits)
@@ -1037,7 +1037,7 @@ Feature: Allow users to select active AI provider:
 ### Day 44
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Settings User Upsert Bug Fix:_
+Settings User Upsert Bug Fix:
 Bug report: When a user visits `/settings` before their Supabase user is synced to Prisma, the page threw a server exception.
 Fix: Add resilient auto-upsert in the settings route handler and defensive try/catch blocks!
 **Tasks Carried Out Today:**
@@ -1058,7 +1058,7 @@ Fix: Add resilient auto-upsert in the settings route handler and defensive try/c
 ### Day 45
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_3D Stage Layout & Viewport Polish:_
+3D Stage Layout & Viewport Polish:
 Bug reported: The 3D view window had extra space on left and right, and was appearing rectangular instead of a balanced square stage.
 Fix: Refactor CSS flexbox container to stretch full height and enforce a balanced square stage with responsive camera padding!
 **Tasks Carried Out Today:**
@@ -1079,7 +1079,7 @@ Fix: Refactor CSS flexbox container to stretch full height and enforce a balance
 ### Day 46
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Coach Dashboard UI (`/students`):_
+Coach Dashboard UI (`/students`):
 Roster view for chess coaches:
 
 - Student list with Elo rating, active streak, and recent blunder count
@@ -1102,7 +1102,7 @@ Roster view for chess coaches:
 ### Day 47
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Real-Time PvP Matchmaking UI (`/multiplayer`):_
+Real-Time PvP Matchmaking UI (`/multiplayer`):
 Feature F-023: Live peer sparring via WebSockets.
 UI needs:
 
@@ -1127,7 +1127,7 @@ UI needs:
 ### Day 48
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Pricing & Subscription UI (`/pricing`):_
+Pricing & Subscription UI (`/pricing`):
 Feature F-027: Dodo Payments tiered plans:
 
 - Free Forever ($0/mo)
@@ -1151,7 +1151,7 @@ Feature F-027: Dodo Payments tiered plans:
 ### Day 49
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_TTS Audio Game Recaps UI:_
+TTS Audio Game Recaps UI:
 Feature F-025: Audio voice narration summarizing pivotal turning points in an analyzed game.
 UI component:
 Floating audio player with Play/Pause, 15s skip, speed selector (1x, 1.25x, 1.5x), and synchronized transcript highlights!
@@ -1173,7 +1173,7 @@ Floating audio player with Play/Pause, 15s skip, speed selector (1x, 1.25x, 1.5x
 ### Day 50
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Sprint 4 Review & Mid-Project Polish:_
+Sprint 4 Review & Mid-Project Polish:
 3D WebGL Board, Settings & BYOK, Coach Dashboard, Multiplayer Lobby, Pricing, and Audio Recaps are all integrated!
 Next focus: Full UI/UX makeover to elevate the entire app into a world-class luxury SaaS platform.
 **Tasks Carried Out Today:**
@@ -1194,7 +1194,7 @@ Next focus: Full UI/UX makeover to elevate the entire app into a world-class lux
 ### Day 51
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_ui-ux-pro-max Design System Integration:_
+ui-ux-pro-max Design System Integration:
 Querying `ui-ux-pro-max` design system:
 Style: Luxury Dark Mode SaaS ("Obsidian & Gold").
 Palette:
@@ -1222,7 +1222,7 @@ Palette:
 ### Day 52
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Phase 1 Redesign: Dashboard & Global Navigation:_
+Phase 1 Redesign: Dashboard & Global Navigation:
 Transform `/dashboard`:
 
 - Top welcome banner with dynamic user greeting and grandmaster avatar
@@ -1246,7 +1246,7 @@ Transform `/dashboard`:
 ### Day 53
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Phase 2 Redesign: Play vs AI & Studio Stage:_
+Phase 2 Redesign: Play vs AI & Studio Stage:
 Elevate `/play`:
 
 - Add subtle gold ambient glow behind the board
@@ -1270,7 +1270,7 @@ Elevate `/play`:
 ### Day 54
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Phase 3 Redesign: Game Report & Eval Chart:_
+Phase 3 Redesign: Game Report & Eval Chart:
 Elevate `/report/[gameId]`:
 
 - Glassmorphic accuracy rings with smooth stroke-dasharray animations
@@ -1293,7 +1293,7 @@ Elevate `/report/[gameId]`:
 ### Day 55
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Phase 4 Redesign: Daily Training Gym & SM-2 Cards:_
+Phase 4 Redesign: Daily Training Gym & SM-2 Cards:
 Elevate `/train`:
 
 - Flashcard container with luxury card elevation shadow and subtle gold border
@@ -1317,7 +1317,7 @@ Elevate `/train`:
 ### Day 56
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Phase 5 Redesign: Skill Profile & Opening Repertoire:_
+Phase 5 Redesign: Skill Profile & Opening Repertoire:
 Elevate `/profile` and `/openings`:
 
 - Skill radar polygon styled with gold fill (`fill-primary/20`) and crisp white vertices
@@ -1339,7 +1339,7 @@ Elevate `/profile` and `/openings`:
 ### Day 57
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Phase 6 Redesign: Settings & BYOK Center:_
+Phase 6 Redesign: Settings & BYOK Center:
 Elevate `/settings`:
 
 - Clean obsidian cards with subtle gold accents
@@ -1363,7 +1363,7 @@ Elevate `/settings`:
 ### Day 58
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Phase 7 Redesign: Coach & Multiplayer Portals:_
+Phase 7 Redesign: Coach & Multiplayer Portals:
 Elevate `/students` and `/multiplayer`:
 
 - Student cards with gold rank badges and progress bars
@@ -1386,7 +1386,7 @@ Elevate `/students` and `/multiplayer`:
 ### Day 59
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_SaaS Redesign Audit & Verification:_
+SaaS Redesign Audit & Verification:
 With all 7 phases complete:
 Audit every single route to ensure no broken layout, no missing styles, and no functional regressions!
 Run automated unit tests to verify that UI updates did not alter underlying game logic or state management.
@@ -1408,7 +1408,7 @@ Run automated unit tests to verify that UI updates did not alter underlying game
 ### Day 60
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_User Feedback: Landing Page Overhaul Request:_
+User Feedback: Landing Page Overhaul Request:
 The user reviewed the app and requested:
 "So this is the Landing or the home page for chesswise so Refine this using the ui-ux-pro-max skill"
 Attached screenshot showed the bare legacy landing page with basic emoji cards and plain text.
@@ -1431,7 +1431,7 @@ Mission: Transform the landing page into a world-class, high-converting AI SaaS 
 ### Day 61
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Landing Page Navigation Header (`landing-nav.tsx`):_
+Landing Page Navigation Header (`landing-nav.tsx`):
 Glassmorphic sticky header (`backdrop-blur-md`):
 
 - Brand Crown icon with gold accent border
@@ -1455,7 +1455,7 @@ Glassmorphic sticky header (`backdrop-blur-md`):
 ### Day 62
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Interactive Hero Showcase (`hero-preview.tsx`):_
+Interactive Hero Showcase (`hero-preview.tsx`):
 The centerpiece of the landing page!
 A living, interactive preview of the Socratic engine in action:
 
@@ -1480,7 +1480,7 @@ A living, interactive preview of the Socratic engine in action:
 ### Day 63
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Interactive FAQ Accordion (`faq-accordion.tsx`):_
+Interactive FAQ Accordion (`faq-accordion.tsx`):
 Address top user questions:
 
 1. Socratic coach vs raw Stockfish lines
@@ -1508,7 +1508,7 @@ Address top user questions:
 ### Day 64
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Landing Page Assembly (`page.tsx`):_
+Landing Page Assembly (`page.tsx`):
 Assemble all sections in `apps/web/app/page.tsx`:
 
 1. Sticky Header
@@ -1540,7 +1540,7 @@ Assemble all sections in `apps/web/app/page.tsx`:
 ### Day 65
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Typecheck & Build Verification:_
+Typecheck & Build Verification:
 Run TypeScript compilation and Next.js production build:
 `pnpm typecheck`
 `pnpm build`
@@ -1563,7 +1563,7 @@ Fix any undefined index issues or unused import warnings!
 ### Day 66
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Git Commit & Author Verification:_
+Git Commit & Author Verification:
 User explicitly requested all new fixes and features be authored and pushed from teammate's GitHub account:
 `user.name: "ravindra-RKB"`
 `user.email: "ravindrabundela1205@gmail.com"`
@@ -1586,14 +1586,14 @@ Verify git configuration and commit!
 ### Day 67
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Vercel Live Deployment Verification:_
+Vercel Live Deployment Verification:
 Monitor Vercel deployment of commit `71b837f`:
 Verify live URL: `https://chesswise-web.vercel.app`
 Inspect live HTML: confirm Socratic hero preview, bento grid, and comparison matrix are serving live!
 **Tasks Carried Out Today:**
 
 - Monitored Vercel deployment status via GitHub commit statuses API; verified transition from `pending` to `success`.
-- Tested live URL using `curl` and browser inspection: confirmed new headline _"Stop Memorizing Lines. Start Thinking Like a Grandmaster."_ is live.
+- Tested live URL using `curl` and browser inspection: confirmed new headline "Stop Memorizing Lines. Start Thinking Like a Grandmaster." is live.
 - Tested interactive Socratic hint reveal on live production environment.
   **Key Learnings/Observations:**
 - Automated CI/CD pipelines connecting GitHub to Vercel allow instant, zero-downtime production rollouts.
@@ -1608,7 +1608,7 @@ Inspect live HTML: confirm Socratic hero preview, bento grid, and comparison mat
 ### Day 68
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Accessibility & WCAG Contrast Audit:_
+Accessibility & WCAG Contrast Audit:
 Audit all text and background contrast ratios across the entire landing page:
 Ensure all body text meets WCAG AA (4.5:1 minimum) and large headings meet WCAG AAA (7:1).
 Verify keyboard focus rings on all interactive buttons and accordion triggers!
@@ -1630,7 +1630,7 @@ Verify keyboard focus rings on all interactive buttons and accordion triggers!
 ### Day 69
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Responsive Mobile Optimization:_
+Responsive Mobile Optimization:
 Test landing page across mobile viewport widths:
 320px (iPhone SE), 375px (iPhone 13), 768px (iPad), and 1024px (iPad Pro).
 Ensure:
@@ -1655,7 +1655,7 @@ Ensure:
 ### Day 70
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Visual Asset & Performance Optimization:_
+Visual Asset & Performance Optimization:
 Optimize all static SVGs and 3D preview assets on landing page:
 
 - Preload critical fonts (`Playfair Display`, `Plus Jakarta Sans`)
@@ -1678,7 +1678,7 @@ Optimize all static SVGs and 3D preview assets on landing page:
 ### Day 71
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_End-to-End User Journey Testing:_
+End-to-End User Journey Testing:
 Walk through complete user journey from landing page to mastery:
 
 1. Land on `chesswise-web.vercel.app` -> Explore Socratic Hero Preview
@@ -1706,7 +1706,7 @@ Walk through complete user journey from landing page to mastery:
 ### Day 72
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Usability & Peer Review Feedback:_
+Usability & Peer Review Feedback:
 Conducted peer review session with fellow software engineering students:
 Observed them interacting with the 3D board, Socratic hints, and settings page.
 Feedback:
@@ -1731,7 +1731,7 @@ Feedback:
 ### Day 73
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Final Report: Frontend & UX Documentation:_
+Final Report: Frontend & UX Documentation:
 Compile frontend architectural documentation for the final OJT project submission:
 
 - Design System Specification ("Obsidian & Gold")
@@ -1756,7 +1756,7 @@ Compile frontend architectural documentation for the final OJT project submissio
 ### Day 74
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Presentation & Live Demo Preparation:_
+Presentation & Live Demo Preparation:
 Prepare interactive live demo sequence for final presentation:
 
 1. Showcase live Landing Page on `chesswise-web.vercel.app`
@@ -1783,7 +1783,7 @@ Prepare interactive live demo sequence for final presentation:
 ### Day 75
 
 **MY SPACE (My thoughts / My Sketch / My Notes / Things to Remember):**
-_Final OJT Reflection & Graduation:_
+Final OJT Reflection & Graduation:
 75 days of intensive engineering and creative design completed!
 We turned a visionary concept into a production-grade, beautifully designed AI chess platform.
 Mastered modern full-stack technologies: Next.js 15, React 19, Three.js, React Three Fiber, Tailwind CSS, Supabase, and Generative AI prompt engineering.
