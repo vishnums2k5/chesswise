@@ -79,7 +79,14 @@ export default function MultiplayerPage() {
       try {
         localStorage.setItem(
           'chesswise_pvp_session',
-          JSON.stringify({ matchId, status, playerColor, opponentName }),
+          JSON.stringify({
+            matchId,
+            status,
+            playerColor,
+            opponentName,
+            opponentAvatarUrl,
+            opponentFlag,
+          }),
         );
       } catch {
         // ignore storage errors
@@ -97,6 +104,8 @@ export default function MultiplayerPage() {
         status: 'waiting' | 'playing';
         playerColor: 'white' | 'black';
         opponentName: string;
+        opponentAvatarUrl?: string | null;
+        opponentFlag?: string;
       };
       if (!saved.matchId) return;
 
@@ -104,6 +113,8 @@ export default function MultiplayerPage() {
       setStatus(saved.status);
       setPlayerColor(saved.playerColor);
       setOpponentName(saved.opponentName || 'Opponent');
+      if (saved.opponentAvatarUrl) setOpponentAvatarUrl(saved.opponentAvatarUrl);
+      if (saved.opponentFlag) setOpponentFlag(saved.opponentFlag);
 
       const ch = supabase.channel(`match-${saved.matchId}`);
       ch.on('broadcast', { event: 'join' }, ({ payload }) => {
