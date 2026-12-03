@@ -19,6 +19,7 @@ export default function MultiplayerPage() {
   const [status, setStatus] = useState<'lobby' | 'waiting' | 'playing'>('lobby');
   const [playerColor, setPlayerColor] = useState<'white' | 'black'>('white');
   const [opponentName, setOpponentName] = useState<string>('Opponent');
+  const [opponentLeft, setOpponentLeft] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
   const chess = useChess('chesswise_pvp_pgn');
@@ -66,6 +67,9 @@ export default function MultiplayerPage() {
         })
         .on('broadcast', { event: 'move' }, ({ payload }) => {
           chess.makeMove(payload.from, payload.to, payload.promotion);
+        })
+        .on('broadcast', { event: 'leave' }, () => {
+          setOpponentLeft(true);
         })
         .subscribe();
 
@@ -171,12 +175,20 @@ export default function MultiplayerPage() {
     [chess, playerColor, status, channel],
   );
 
-  const handleLeave = () => {
-    if (channel) supabase.removeChannel(channel);
+  const handleLeave = async () => {
+    if (channel) {
+      await channel.send({
+        type: 'broadcast',
+        event: 'leave',
+        payload: {},
+      });
+      supabase.removeChannel(channel);
+    }
     setChannel(null);
     setStatus('lobby');
     setMatchId('');
     setJoinId('');
+    setOpponentLeft(false);
     chess.resetGame();
     try {
       localStorage.removeItem('chesswise_pvp_session');
@@ -245,7 +257,8 @@ export default function MultiplayerPage() {
 
   const isMyTurn = (chess.turn === 'w' ? 'white' : 'black') === playerColor;
   let gameStatusMsg = '';
-  if (chess.isCheckmate) gameStatusMsg = 'Checkmate!';
+  if (opponentLeft) gameStatusMsg = `${opponentName} left the match`;
+  else if (chess.isCheckmate) gameStatusMsg = 'Checkmate!';
   else if (chess.isDraw) gameStatusMsg = 'Game Drawn!';
   else if (chess.isCheck) gameStatusMsg = 'Check!';
   else if (status === 'waiting') gameStatusMsg = 'Waiting for opponent to join…';
@@ -346,14 +359,16 @@ export default function MultiplayerPage() {
           <div
             className={cn(
               'flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold',
-              chess.isCheckmate
+              opponentLeft || chess.isCheckmate
                 ? 'border border-blunder/30 bg-blunder/15 text-blunder'
                 : isMyTurn && status === 'playing'
                   ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
                   : 'border border-primary/20 bg-primary/10 text-primary',
             )}
           >
-            {isMyTurn && status === 'playing' && <CheckCircle2 className="h-3.5 w-3.5" />}
+            {!opponentLeft && isMyTurn && status === 'playing' && (
+              <CheckCircle2 className="h-3.5 w-3.5" />
+            )}
             <span>{gameStatusMsg}</span>
           </div>
         </div>
