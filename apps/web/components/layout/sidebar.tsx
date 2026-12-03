@@ -75,15 +75,7 @@ export function Sidebar({ displayName, email, isPro = false, level = 1, role }: 
     },
     {
       title: 'Account',
-      items: [
-        { href: '/settings', label: 'Settings', icon: Settings },
-        {
-          href: '/pricing',
-          label: isPro ? 'Pro Status' : 'Upgrade to Pro',
-          icon: Crown,
-          badge: isPro ? 'PRO' : 'NEW',
-        },
-      ],
+      items: [{ href: '/settings', label: 'Settings', icon: Settings }],
     },
   ];
 

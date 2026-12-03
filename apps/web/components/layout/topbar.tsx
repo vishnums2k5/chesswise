@@ -92,11 +92,6 @@ const ROUTE_CONFIG: Record<
     subtitle: 'Account, sound, engine & platform preferences',
     icon: Settings,
   },
-  '/pricing': {
-    title: 'Pro Membership',
-    subtitle: 'Unlock unlimited cloud engine & voice recaps',
-    icon: CreditCard,
-  },
 };
 
 export function Topbar({
@@ -189,22 +184,6 @@ export function Topbar({
           <span className="text-muted-foreground/50">•</span>
           <span className="tabular-nums text-muted-foreground">{xp.toLocaleString()} XP</span>
         </div>
-
-        {/* Pro Status or Upgrade CTA */}
-        {isPro ? (
-          <div className="flex items-center gap-1.5 rounded-full border border-primary/40 bg-gradient-to-r from-amber-500/15 to-amber-600/10 px-2.5 py-1 text-xs font-bold tracking-wide text-primary shadow-sm shadow-amber-950/20">
-            <Crown className="h-3.5 w-3.5 fill-primary text-primary" />
-            <span>PRO</span>
-          </div>
-        ) : (
-          <Link
-            href="/pricing"
-            className="hidden items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary transition-all duration-150 hover:border-primary/60 hover:bg-primary/20 hover:shadow-[0_0_12px_rgba(201,162,75,0.25)] sm:flex"
-          >
-            <Crown className="h-3.5 w-3.5" />
-            <span>Upgrade</span>
-          </Link>
-        )}
 
         {/* Quick Play CTA Button */}
         <Link
