@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Chessboard } from 'react-chessboard';
 import { Square, Chess, fenToPieceMap, getLegalMovesForSquare } from '@chesswise/chess-core';
 import { cn } from '@/lib/utils';
@@ -34,6 +34,63 @@ export default function ChessBoard({
     from: Square;
     to: Square;
   } | null>(null);
+  const [boardSize, setBoardSize] = useState<number | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('chesswise_board_size');
+      if (saved) {
+        const parsed = parseInt(saved, 10);
+        if (!Number.isNaN(parsed) && parsed >= 300 && parsed <= 900) {
+          setBoardSize(parsed);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleResizeStart = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const parentEl = e.currentTarget.parentElement;
+    if (!parentEl) return;
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startWidth = parentEl.getBoundingClientRect().width;
+    let latestSize = startWidth;
+
+    const onPointerMove = (moveEvent: PointerEvent) => {
+      const dx = moveEvent.clientX - startX;
+      const dy = moveEvent.clientY - startY;
+      const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+      latestSize = Math.round(Math.max(300, Math.min(900, startWidth + delta)));
+      setBoardSize(latestSize);
+    };
+
+    const onPointerUp = () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      try {
+        localStorage.setItem('chesswise_board_size', String(latestSize));
+      } catch {
+        // ignore storage errors
+      }
+    };
+
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+  }, []);
+
+  const handleResetSize = useCallback(() => {
+    setBoardSize(null);
+    try {
+      localStorage.removeItem('chesswise_board_size');
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const game = useMemo(() => new Chess(fen), [fen]);
   const pieceMap = useMemo(() => fenToPieceMap(fen), [fen]);
@@ -189,6 +246,8 @@ export default function ChessBoard({
         is3D ? 'shadow-[0_20px_0_0_#222] ring-0' : '',
       )}
       style={{
+        width: boardSize ? `${boardSize}px` : undefined,
+        maxWidth: '100%',
         transform: is3D ? 'perspective(1200px) rotateX(50deg) translateY(-20px)' : 'none',
         transformStyle: 'preserve-3d',
       }}
@@ -221,6 +280,30 @@ export default function ChessBoard({
           onSelect={handlePromotion}
           onCancel={() => setPromotionPending(null)}
         />
+      )}
+
+      {/* Corner Drag-to-Resize Handle */}
+      {!is3D && (
+        <div
+          onPointerDown={handleResizeStart}
+          onDoubleClick={handleResetSize}
+          title="Drag to resize board (double-click to reset)"
+          className="group absolute bottom-1.5 right-1.5 z-20 flex h-5 w-5 cursor-nwse-resize items-end justify-end rounded-br-lg p-1 opacity-40 transition-opacity hover:opacity-100"
+        >
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            className="text-muted-foreground transition-colors group-hover:text-primary"
+          >
+            <path
+              d="M9 1L1 9M9 5L5 9"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
       )}
     </div>
   );
