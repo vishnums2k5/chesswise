@@ -25,6 +25,7 @@ import {
   AlertCircle,
   Loader2,
   Trash2,
+  Upload,
 } from 'lucide-react';
 
 type AiProvider = 'gemini' | 'openai' | 'openrouter';
@@ -861,13 +862,64 @@ export default function SettingsPage() {
           readOnly
           hint="Managed via Supabase Auth identity."
         />
-        <SettingField
-          label="Avatar Image URL"
-          placeholder="https://example.com/avatar.png"
-          hint="Public HTTPS link for your profile picture."
-          value={form.avatarUrl}
-          onChange={(v) => setForm((f) => ({ ...f, avatarUrl: v }))}
-        />
+        <div className="space-y-2">
+          <label className="text-xs font-semibold text-foreground">Profile Photo</label>
+          <p className="text-[11px] text-muted-foreground">
+            Upload an image from your device or paste a public HTTPS link.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            {form.avatarUrl ? (
+              <img
+                src={form.avatarUrl}
+                alt="Avatar preview"
+                className="h-12 w-12 shrink-0 rounded-full border border-border/70 object-cover"
+              />
+            ) : (
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground">
+                <User className="h-5 w-5" />
+              </div>
+            )}
+            <input
+              type="text"
+              placeholder="https://example.com/avatar.png"
+              value={form.avatarUrl}
+              onChange={(e) => setForm((f) => ({ ...f, avatarUrl: e.target.value }))}
+              className="flex-1 rounded-xl border border-border/70 bg-background/60 px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+            <label className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-primary/40 bg-primary/10 px-3.5 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 active:scale-95">
+              <Upload className="h-3.5 w-3.5" />
+              <span>Upload Photo</span>
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                      const maxDim = 256;
+                      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                      const canvas = document.createElement('canvas');
+                      canvas.width = Math.round(img.width * scale);
+                      canvas.height = Math.round(img.height * scale);
+                      const ctx = canvas.getContext('2d');
+                      if (ctx) {
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                        setForm((f) => ({ ...f, avatarUrl: dataUrl }));
+                      }
+                    };
+                    if (typeof reader.result === 'string') img.src = reader.result;
+                  };
+                  reader.readAsDataURL(file);
+                }}
+              />
+            </label>
+          </div>
+        </div>
       </section>
 
       {/* External Platforms */}
