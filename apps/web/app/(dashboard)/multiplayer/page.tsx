@@ -21,7 +21,60 @@ export default function MultiplayerPage() {
   const [opponentName, setOpponentName] = useState<string>('Opponent');
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const chess = useChess();
+  const chess = useChess('chesswise_pvp_pgn');
+
+  // Persist PvP session across refreshes
+  useEffect(() => {
+    if (status !== 'lobby' && matchId) {
+      try {
+        localStorage.setItem(
+          'chesswise_pvp_session',
+          JSON.stringify({ matchId, status, playerColor, opponentName }),
+        );
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, [matchId, status, playerColor, opponentName]);
+
+  // Restore PvP session on mount
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('chesswise_pvp_session');
+      if (!raw) return;
+      const saved = JSON.parse(raw) as {
+        matchId: string;
+        status: 'waiting' | 'playing';
+        playerColor: 'white' | 'black';
+        opponentName: string;
+      };
+      if (!saved.matchId) return;
+
+      setMatchId(saved.matchId);
+      setStatus(saved.status);
+      setPlayerColor(saved.playerColor);
+      setOpponentName(saved.opponentName || 'Opponent');
+
+      const ch = supabase.channel(`match-${saved.matchId}`);
+      ch.on('broadcast', { event: 'join' }, ({ payload }) => {
+        setOpponentName(payload.name);
+        setStatus('playing');
+      })
+        .on('broadcast', { event: 'creator_info' }, ({ payload }) => {
+          setOpponentName(payload.name);
+          setStatus('playing');
+        })
+        .on('broadcast', { event: 'move' }, ({ payload }) => {
+          chess.makeMove(payload.from, payload.to, payload.promotion);
+        })
+        .subscribe();
+
+      setChannel(ch);
+    } catch {
+      // ignore restore errors
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -124,6 +177,13 @@ export default function MultiplayerPage() {
     setStatus('lobby');
     setMatchId('');
     setJoinId('');
+    chess.resetGame();
+    try {
+      localStorage.removeItem('chesswise_pvp_session');
+      localStorage.removeItem('chesswise_pvp_pgn');
+    } catch {
+      // ignore storage errors
+    }
   };
 
   if (status === 'lobby') {
