@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { unstable_cache } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { prisma } from '@/lib/prisma';
 import { AnnotationGlyph } from '@/components/chess/annotation-glyph';
@@ -20,31 +21,10 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 
-export default async function DashboardPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect('/login');
-  }
-
-  let dbUser = null;
-  try {
-    dbUser = await prisma.user.upsert({
-      where: { supabaseId: user.id },
-      update: {},
-      create: {
-        supabaseId: user.id,
-        email: user.email ?? 'unknown@example.com',
-        displayName:
-          user.user_metadata?.full_name ||
-          user.user_metadata?.display_name ||
-          user.user_metadata?.name ||
-          user.email?.split('@')[0] ||
-          'Player',
-      },
+const getCachedDashboardUser = unstable_cache(
+  async (supabaseId: string) => {
+    return prisma.user.findUnique({
+      where: { supabaseId },
       include: {
         skillProfile: true,
         games: {
@@ -64,11 +44,36 @@ export default async function DashboardPage() {
         },
       },
     });
-  } catch (err) {
-    console.warn('[DashboardPage] Prisma user resolution warning:', err);
-    try {
-      dbUser = await prisma.user.findUnique({
-        where: { supabaseId: user.id },
+  },
+  ['dashboard-user-data'],
+  { revalidate: 30 },
+);
+
+export default async function DashboardPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect('/login');
+  }
+
+  let dbUser = null;
+  try {
+    dbUser = await getCachedDashboardUser(user.id);
+    if (!dbUser) {
+      dbUser = await prisma.user.create({
+        data: {
+          supabaseId: user.id,
+          email: user.email ?? 'unknown@example.com',
+          displayName:
+            user.user_metadata?.full_name ||
+            user.user_metadata?.display_name ||
+            user.user_metadata?.name ||
+            user.email?.split('@')[0] ||
+            'Player',
+        },
         include: {
           skillProfile: true,
           games: {
@@ -76,7 +81,9 @@ export default async function DashboardPage() {
             take: 5,
             include: {
               moves: {
-                where: { quality: { in: ['BLUNDER', 'MISTAKE', 'INACCURACY'] } },
+                where: {
+                  quality: { in: ['BLUNDER', 'MISTAKE', 'INACCURACY'] },
+                },
                 select: { quality: true },
               },
             },
@@ -86,9 +93,10 @@ export default async function DashboardPage() {
           },
         },
       });
-    } catch {
-      dbUser = null;
     }
+  } catch (err) {
+    console.warn('[DashboardPage] Prisma user resolution warning:', err);
+    dbUser = null;
   }
 
   const displayName =
