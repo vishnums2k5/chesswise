@@ -22,7 +22,7 @@ export default function MultiplayerPage() {
   const [opponentLeft, setOpponentLeft] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const chess = useChess('chesswise_pvp_pgn');
+  const chess = useChess(undefined, 'chesswise_pvp_pgn');
 
   // Persist PvP session across refreshes
   useEffect(() => {
