@@ -353,9 +353,11 @@ export default function ProfilePage() {
                     <TrendingUp className="h-4 w-4 text-purple-400" />
                   </div>
                   <p className="mt-2 font-mono text-2xl font-bold text-foreground">
-                    {puzzleStats.accuracy7d != null ? `${puzzleStats.accuracy7d}%` : 'N/A'}
+                    {puzzleStats.accuracy7d != null ? `${puzzleStats.accuracy7d}%` : '—'}
                   </p>
-                  <p className="mt-1 text-[11px] text-muted-foreground">Recent solves</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    {puzzleStats.accuracy7d != null ? 'Recent solves' : 'No solves yet'}
+                  </p>
                 </div>
               </div>
 
