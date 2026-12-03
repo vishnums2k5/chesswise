@@ -221,7 +221,7 @@ export default function ChatPanel({
 
       {/* Session history sidebar */}
       {showHistory && (
-        <div className="max-h-48 overflow-y-auto border-b border-border bg-muted/10">
+        <div className="scrollbar-subtle max-h-48 overflow-y-auto border-b border-border bg-muted/10">
           {sessions.length === 0 ? (
             <p className="px-4 py-3 text-xs text-muted-foreground">No previous conversations</p>
           ) : (
@@ -244,7 +244,7 @@ export default function ChatPanel({
       )}
 
       {/* Messages */}
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-3">
+      <div className="scrollbar-subtle flex-1 space-y-4 overflow-y-auto px-4 py-3">
         {messages.length === 0 && (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
             <span className="text-4xl">♟</span>
