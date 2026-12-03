@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { History, SquarePen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getActiveClientByok } from '@/lib/client-byok';
 
@@ -197,17 +198,17 @@ export default function ChatPanel({
             setShowHistory(!showHistory);
             if (!showHistory) loadSessions();
           }}
-          className="rounded p-1.5 text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
+          className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted/40 hover:text-primary"
           title="Chat history"
         >
-          🕐
+          <History className="h-4 w-4" />
         </button>
         <button
           onClick={newChat}
-          className="rounded p-1.5 text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
+          className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted/40 hover:text-primary"
           title="New chat"
         >
-          ✏️
+          <SquarePen className="h-4 w-4" />
         </button>
         {onClose && (
           <button
