@@ -202,12 +202,12 @@ export default function ProfilePage() {
 
         {/* Level and XP Meter */}
         {userXp && (
-          <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/50 px-4 py-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/10 font-mono text-sm font-bold text-primary">
+          <div className="flex items-center gap-3.5 rounded-xl border border-border/60 bg-background/50 px-4 py-3">
+            <div className="flex h-11 min-w-[3.25rem] items-center justify-center whitespace-nowrap rounded-xl border border-primary/40 bg-primary/15 px-3 font-mono text-sm font-bold tracking-tight text-primary shadow-sm shadow-primary/10">
               Lv {userXp.level}
             </div>
             <div>
-              <div className="flex items-center justify-between text-xs font-semibold">
+              <div className="flex items-center justify-between gap-3 text-xs font-semibold">
                 <span className="text-foreground">Level {userXp.level} Tactician</span>
                 <span className="font-mono text-primary">{userXp.xp.toLocaleString()} XP</span>
               </div>
