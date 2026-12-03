@@ -478,7 +478,7 @@ export default async function LandingPage() {
                   <tr>
                     <td className="p-4 font-medium text-foreground sm:p-5">Monthly Investment</td>
                     <td className="p-4 font-bold text-primary sm:p-5">
-                      <span>Free / $9/mo</span>
+                      <span>Free</span>
                     </td>
                     <td className="p-4 text-muted-foreground sm:p-5">
                       <span>$14 - $29/mo</span>
