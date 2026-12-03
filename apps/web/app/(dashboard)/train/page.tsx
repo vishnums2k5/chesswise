@@ -309,15 +309,17 @@ export default function TrainPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[auto_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* Left: Interactive Chess Board */}
         <div className="flex flex-col items-center gap-2.5">
-          <ChessBoard
-            fen={chess.fen}
-            orientation={colorToPlay === 'White' ? 'white' : 'black'}
-            interactive={state === 'thinking'}
-            onMove={handleMove}
-          />
+          <div className="w-full max-w-[min(100%,calc(100vh-220px),620px)]">
+            <ChessBoard
+              fen={chess.fen}
+              orientation={colorToPlay === 'White' ? 'white' : 'black'}
+              interactive={state === 'thinking'}
+              onMove={handleMove}
+            />
+          </div>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <span
               className={cn(
