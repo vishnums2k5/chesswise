@@ -59,13 +59,22 @@ export default function ChatPanel({
     }
   }, [initialMessage]);
 
-  const loadSessions = async () => {
-    const res = await fetch('/api/chat/sessions');
-    if (res.ok) {
-      const data = await res.json();
-      setSessions(data.sessions ?? []);
+  const loadSessions = useCallback(async () => {
+    setLoadingSessions(true);
+    try {
+      const res = await fetch('/api/chat/sessions');
+      if (res.ok) {
+        const data = await res.json();
+        setSessions(data.sessions ?? []);
+      }
+    } finally {
+      setLoadingSessions(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    loadSessions();
+  }, [loadSessions]);
 
   const loadSession = async (id: string) => {
     const res = await fetch(`/api/chat/sessions/${id}`);
