@@ -16,8 +16,6 @@ export function LandingNav({ userEmail }: LandingNavProps) {
     { label: 'Socratic AI', href: '#socratic-coach' },
     { label: 'How It Works', href: '#how-it-works' },
     { label: 'Comparison', href: '#comparison' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'FAQ', href: '#faq' },
   ];
 
   return (
