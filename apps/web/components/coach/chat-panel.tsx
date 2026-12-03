@@ -42,6 +42,7 @@ export default function ChatPanel({
   const [sessionId, setSessionId] = useState<string | undefined>();
   const [isStreaming, setIsStreaming] = useState(false);
   const [sessions, setSessions] = useState<any[]>([]);
+  const [loadingSessions, setLoadingSessions] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -223,7 +224,11 @@ export default function ChatPanel({
       {/* Session history sidebar */}
       {showHistory && (
         <div className="scrollbar-subtle max-h-48 overflow-y-auto border-b border-border bg-muted/10">
-          {sessions.length === 0 ? (
+          {loadingSessions && sessions.length === 0 ? (
+            <p className="animate-text-shimmer px-4 py-3 text-xs font-medium">
+              Loading conversations...
+            </p>
+          ) : sessions.length === 0 ? (
             <p className="px-4 py-3 text-xs text-muted-foreground">No previous conversations</p>
           ) : (
             sessions.map((s) => (
