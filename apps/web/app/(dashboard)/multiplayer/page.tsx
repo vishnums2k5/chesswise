@@ -113,6 +113,9 @@ export default function MultiplayerPage() {
       .on('broadcast', { event: 'move' }, ({ payload }) => {
         chess.makeMove(payload.from, payload.to, payload.promotion);
       })
+      .on('broadcast', { event: 'leave' }, () => {
+        setOpponentLeft(true);
+      })
       .subscribe();
 
     setChannel(ch);
@@ -371,6 +374,30 @@ export default function MultiplayerPage() {
             )}
             <span>{gameStatusMsg}</span>
           </div>
+
+          {opponentLeft && (
+            <div className="mt-3 space-y-2 rounded-xl border border-blunder/30 bg-blunder/10 p-3 text-xs">
+              <p className="font-medium text-blunder">
+                {opponentName} left the room. Wait for them to return or leave the match.
+              </p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setOpponentLeft(false)}
+                  className="flex-1 rounded-lg border border-border bg-card px-3 py-1.5 font-semibold text-foreground transition-colors hover:bg-accent"
+                >
+                  Wait
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLeave}
+                  className="flex-1 rounded-lg bg-blunder px-3 py-1.5 font-semibold text-white transition-colors hover:bg-blunder/90"
+                >
+                  Leave Room
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Move History */}
