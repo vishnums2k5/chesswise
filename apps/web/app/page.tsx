@@ -652,25 +652,18 @@ export default async function LandingPage() {
                     Account Settings
                   </Link>
                 </li>
-                <li>
-                  <span className="text-muted-foreground/60">FIDE / Stockfish Compliant</span>
-                </li>
               </ul>
             </div>
           </div>
 
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-6 sm:flex-row">
             <p className="text-[11px] text-muted-foreground">
-              &copy; {new Date().getFullYear()} Chesswise Inc. Built with Stockfish, Next.js, and
+              &copy; {new Date().getFullYear()} Chesswise. Built with Stockfish, Next.js, and
               Supabase.
             </p>
-            <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
-              <span>FIDE Notation Standard</span>
-              <span>·</span>
-              <span>PGN 3.0 Compatible</span>
-              <span>·</span>
-              <span>Obsidian &amp; Gold Design System</span>
-            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Personalized AI Chess Coaching Platform
+            </p>
           </div>
         </div>
       </footer>
