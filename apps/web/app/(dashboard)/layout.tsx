@@ -69,7 +69,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen bg-background">
+      <div className="flex h-screen overflow-hidden bg-background">
         {/* Modern SaaS Desktop Sidebar */}
         <Sidebar
           displayName={displayName}
