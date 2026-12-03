@@ -28,13 +28,36 @@ export default function MultiplayerPage() {
   const [copiedCode, setCopiedCode] = useState(false);
 
   useEffect(() => {
-    // Detect country flag from browser locale
+    // Detect country flag from user's timezone (accurate for India, US, UK, etc.)
     try {
-      const lang = navigator.language || 'en-IN';
-      const region = lang.split('-')[1]?.toUpperCase();
-      if (region && region.length === 2) {
-        const flag = String.fromCodePoint(...[...region].map((c) => 127397 + c.charCodeAt(0)));
-        setMyFlag(flag);
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const tzToFlag: Record<string, string> = {
+        'Asia/Kolkata': '🇮🇳',
+        'Asia/Calcutta': '🇮🇳',
+        'Asia/Colombo': '🇱🇰',
+        'Asia/Dhaka': '🇧🇩',
+        'Asia/Kathmandu': '🇳🇵',
+        'Asia/Karachi': '🇵🇰',
+        'Asia/Dubai': '🇦🇪',
+        'Asia/Singapore': '🇸🇬',
+        'Asia/Tokyo': '🇯🇵',
+        'Europe/London': '🇬🇧',
+        'Europe/Berlin': '🇩🇪',
+        'Europe/Paris': '🇫🇷',
+        'America/New_York': '🇺🇸',
+        'America/Chicago': '🇺🇸',
+        'America/Los_Angeles': '🇺🇸',
+        'America/Toronto': '🇨🇦',
+        'Australia/Sydney': '🇦🇺',
+      };
+      if (tzToFlag[tz]) {
+        setMyFlag(tzToFlag[tz]);
+      } else {
+        const lang = navigator.language || 'en-IN';
+        const region = lang.split('-')[1]?.toUpperCase();
+        if (region && region.length === 2) {
+          setMyFlag(String.fromCodePoint(...[...region].map((c) => 127397 + c.charCodeAt(0))));
+        }
       }
     } catch {
       // fallback
