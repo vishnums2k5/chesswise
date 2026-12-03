@@ -203,10 +203,14 @@ export default async function DashboardPage() {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="font-mono text-2xl font-bold text-foreground">
-              {avgAccuracy !== null ? `${avgAccuracy}%` : 'N/A'}
+              {avgAccuracy !== null ? `${avgAccuracy}%` : totalGamesCount > 0 ? 'Pending' : '—'}
             </span>
             <span className="text-xs text-muted-foreground">
-              {avgAccuracy !== null ? 'across recent games' : 'import a game'}
+              {avgAccuracy !== null
+                ? 'across recent games'
+                : totalGamesCount > 0
+                  ? 'awaiting analysis'
+                  : 'import a game'}
             </span>
           </div>
           <div className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
