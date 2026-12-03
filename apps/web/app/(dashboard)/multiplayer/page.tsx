@@ -341,7 +341,7 @@ export default function MultiplayerPage() {
         )}
 
         {/* Opponent Bar (Top - Chess.com style) */}
-        <div className="flex w-full max-w-[min(100%,calc(100vh-140px),860px)] items-center justify-between px-1 py-1">
+        <div className="flex w-full max-w-[min(100%,calc(100vh-115px),880px)] items-center justify-between px-1 py-1">
           <div className="flex items-center gap-2.5">
             {opponentAvatarUrl ? (
               <img
@@ -371,7 +371,7 @@ export default function MultiplayerPage() {
 
         <div
           className={cn(
-            'relative aspect-square w-full max-w-[min(100%,calc(100vh-140px),860px)] transition-opacity duration-300',
+            'relative aspect-square w-full max-w-[min(100%,calc(100vh-115px),880px)] transition-opacity duration-300',
             status === 'waiting' ? 'pointer-events-none opacity-40' : 'opacity-100',
           )}
         >
@@ -392,7 +392,7 @@ export default function MultiplayerPage() {
         </div>
 
         {/* Player Bar (Bottom - Chess.com style) */}
-        <div className="flex w-full max-w-[min(100%,calc(100vh-140px),860px)] items-center justify-between px-1 py-1">
+        <div className="flex w-full max-w-[min(100%,calc(100vh-115px),880px)] items-center justify-between px-1 py-1">
           <div className="flex items-center gap-2.5">
             {myAvatarUrl ? (
               <img
