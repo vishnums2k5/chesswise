@@ -91,7 +91,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
           />
 
           {/* Page Body */}
-          <main className="flex-1 overflow-y-auto p-4 pb-24 sm:p-6 sm:pb-6">{children}</main>
+          <main className="scrollbar-none flex-1 overflow-y-auto p-4 pb-24 sm:p-6 sm:pb-6">
+            {children}
+          </main>
         </div>
 
         {/* Mobile bottom tab bar (modern Lucide icons, glassmorphism) */}
