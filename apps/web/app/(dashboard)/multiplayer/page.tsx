@@ -326,7 +326,7 @@ export default function MultiplayerPage() {
   return (
     <div className="flex flex-col gap-6 lg:flex-row">
       {/* Board Column */}
-      <div className="flex flex-1 flex-col items-center justify-start space-y-4">
+      <div className="flex flex-1 flex-col items-center justify-start space-y-2">
         {status === 'waiting' && (
           <div className="w-full max-w-[min(90vw,560px)] rounded-2xl border border-primary/30 bg-card/70 p-6 text-center shadow-lg backdrop-blur-md animate-in fade-in">
             <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -364,7 +364,7 @@ export default function MultiplayerPage() {
         )}
 
         {/* Opponent Bar (Top - Chess.com style) */}
-        <div className="flex w-full max-w-[min(100%,calc(100vh-115px),880px)] items-center justify-between px-1 py-1">
+        <div className="flex w-full max-w-[min(100%,calc(100vh-135px),880px)] items-center justify-between px-1 py-0.5">
           <div className="flex items-center gap-2.5">
             {opponentAvatarUrl ? (
               <img
@@ -394,7 +394,7 @@ export default function MultiplayerPage() {
 
         <div
           className={cn(
-            'relative aspect-square w-full max-w-[min(100%,calc(100vh-115px),880px)] transition-opacity duration-300',
+            'relative aspect-square w-full max-w-[min(100%,calc(100vh-135px),880px)] transition-opacity duration-300',
             status === 'waiting' ? 'pointer-events-none opacity-40' : 'opacity-100',
           )}
         >
@@ -415,7 +415,7 @@ export default function MultiplayerPage() {
         </div>
 
         {/* Player Bar (Bottom - Chess.com style) */}
-        <div className="flex w-full max-w-[min(100%,calc(100vh-115px),880px)] items-center justify-between px-1 py-1">
+        <div className="flex w-full max-w-[min(100%,calc(100vh-135px),880px)] items-center justify-between px-1 py-0.5">
           <div className="flex items-center gap-2.5">
             {myAvatarUrl ? (
               <img
