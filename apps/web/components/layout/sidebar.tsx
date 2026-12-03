@@ -57,7 +57,7 @@ export function Sidebar({ displayName, email, isPro = false, level = 1, role }: 
       title: 'Train & Play',
       items: [
         { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-        { href: '/play', label: 'Play AI', icon: Bot },
+        { href: '/play', label: 'Play vs Bot', icon: Bot },
         { href: '/multiplayer', label: 'Play PvP', icon: Swords },
         { href: '/train', label: 'Daily Gym', icon: Target },
         { href: '/openings', label: 'Openings', icon: BookOpen },

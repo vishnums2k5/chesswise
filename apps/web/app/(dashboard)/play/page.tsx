@@ -239,7 +239,6 @@ export default function PlayPage() {
 
   const handleFlipBoard = () => {
     setOrientation((o) => (o === 'white' ? 'black' : 'white'));
-    setEngineColor((c) => (c === 'w' ? 'b' : 'w'));
   };
 
   const handleAnalyzeGame = async () => {
