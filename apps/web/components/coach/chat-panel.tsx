@@ -286,12 +286,18 @@ export default function ChatPanel({
               )}
             >
               {msg.role === 'ASSISTANT' ? (
-                <>
-                  <MarkdownText text={msg.content} />
-                  {msg.streaming && (
-                    <span className="ml-0.5 inline-block h-3 w-2 animate-pulse rounded-sm bg-current" />
-                  )}
-                </>
+                msg.streaming && !msg.content ? (
+                  <span className="animate-text-shimmer text-xs font-medium tracking-wide">
+                    Thinking...
+                  </span>
+                ) : (
+                  <>
+                    <MarkdownText text={msg.content} />
+                    {msg.streaming && (
+                      <span className="ml-0.5 inline-block h-3 w-2 animate-pulse rounded-sm bg-current" />
+                    )}
+                  </>
+                )
               ) : (
                 msg.content
               )}
