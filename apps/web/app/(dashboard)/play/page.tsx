@@ -548,7 +548,7 @@ export default function PlayPage() {
                 difficulty.label === d.label ||
                 (difficulty.label === 'Mirror Bot' && d.label === 'Mirror Bot');
               const isMirror = d.label === 'Mirror Bot';
-              const isLocked = isMirror && !mirrorProfile;
+              const isLocked = false;
 
               return (
                 <button
