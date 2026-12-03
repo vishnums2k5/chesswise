@@ -104,6 +104,11 @@ export function Topbar({
   const { toggleMobile } = useSidebar();
   const pathname = usePathname() || '/dashboard';
 
+  // Hide topbar on Play AI and Play PvP to maximize board space (Chess.com style)
+  if (pathname === '/play' || pathname === '/multiplayer') {
+    return null;
+  }
+
   // Find matching route or fallback
   let currentMeta = ROUTE_CONFIG[pathname];
   if (!currentMeta) {

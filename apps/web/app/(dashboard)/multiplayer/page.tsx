@@ -19,8 +19,34 @@ export default function MultiplayerPage() {
   const [status, setStatus] = useState<'lobby' | 'waiting' | 'playing'>('lobby');
   const [playerColor, setPlayerColor] = useState<'white' | 'black'>('white');
   const [opponentName, setOpponentName] = useState<string>('Opponent');
+  const [opponentAvatarUrl, setOpponentAvatarUrl] = useState<string | null>(null);
+  const [opponentFlag, setOpponentFlag] = useState<string>('🌍');
+  const [myName, setMyName] = useState<string>('You');
+  const [myAvatarUrl, setMyAvatarUrl] = useState<string | null>(null);
+  const [myFlag, setMyFlag] = useState<string>('🇮🇳');
   const [opponentLeft, setOpponentLeft] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+
+  useEffect(() => {
+    // Detect country flag from browser locale
+    try {
+      const lang = navigator.language || 'en-IN';
+      const region = lang.split('-')[1]?.toUpperCase();
+      if (region && region.length === 2) {
+        const flag = String.fromCodePoint(...[...region].map((c) => 127397 + c.charCodeAt(0)));
+        setMyFlag(flag);
+      }
+    } catch {
+      // fallback
+    }
+    fetch('/api/settings')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.displayName) setMyName(data.displayName);
+        if (data?.avatarUrl) setMyAvatarUrl(data.avatarUrl);
+      })
+      .catch(() => {});
+  }, []);
 
   const chess = useChess(undefined, 'chesswise_pvp_pgn');
 
@@ -103,11 +129,13 @@ export default function MultiplayerPage() {
 
     ch.on('broadcast', { event: 'join' }, ({ payload }) => {
       setOpponentName(payload.name);
+      if (payload.avatarUrl) setOpponentAvatarUrl(payload.avatarUrl);
+      if (payload.flag) setOpponentFlag(payload.flag);
       setStatus('playing');
       ch.send({
         type: 'broadcast',
         event: 'creator_info',
-        payload: { name: myName },
+        payload: { name: myName, avatarUrl: myAvatarUrl, flag: myFlag },
       });
     })
       .on('broadcast', { event: 'move' }, ({ payload }) => {
@@ -136,17 +164,22 @@ export default function MultiplayerPage() {
 
     ch.on('broadcast', { event: 'creator_info' }, ({ payload }) => {
       setOpponentName(payload.name);
+      if (payload.avatarUrl) setOpponentAvatarUrl(payload.avatarUrl);
+      if (payload.flag) setOpponentFlag(payload.flag);
       setStatus('playing');
     })
       .on('broadcast', { event: 'move' }, ({ payload }) => {
         chess.makeMove(payload.from, payload.to, payload.promotion);
+      })
+      .on('broadcast', { event: 'leave' }, () => {
+        setOpponentLeft(true);
       })
       .subscribe((subStatus) => {
         if (subStatus === 'SUBSCRIBED') {
           ch.send({
             type: 'broadcast',
             event: 'join',
-            payload: { name: myName },
+            payload: { name: myName, avatarUrl: myAvatarUrl, flag: myFlag },
           });
         }
       });
@@ -307,9 +340,38 @@ export default function MultiplayerPage() {
           </div>
         )}
 
+        {/* Opponent Bar (Top - Chess.com style) */}
+        <div className="flex w-full max-w-[min(100%,calc(100vh-140px),860px)] items-center justify-between px-1 py-1">
+          <div className="flex items-center gap-2.5">
+            {opponentAvatarUrl ? (
+              <img
+                src={opponentAvatarUrl}
+                alt={opponentName}
+                className="h-8 w-8 rounded-lg border border-border/70 object-cover"
+              />
+            ) : (
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/70 bg-card font-serif text-xs font-bold text-muted-foreground">
+                {opponentName.slice(0, 2).toUpperCase()}
+              </div>
+            )}
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-foreground">{opponentName}</span>
+              <span className="text-sm" title="Player region">
+                {opponentFlag}
+              </span>
+            </div>
+          </div>
+          <span
+            className={cn(
+              'h-2.5 w-2.5 rounded-full border',
+              playerColor === 'white' ? 'border-border/80 bg-ink' : 'border-border bg-ivory',
+            )}
+          />
+        </div>
+
         <div
           className={cn(
-            'relative aspect-square w-full max-w-[min(100%,calc(100vh-190px),780px)] transition-opacity duration-300',
+            'relative aspect-square w-full max-w-[min(100%,calc(100vh-140px),860px)] transition-opacity duration-300',
             status === 'waiting' ? 'pointer-events-none opacity-40' : 'opacity-100',
           )}
         >
@@ -326,6 +388,40 @@ export default function MultiplayerPage() {
                   }
                 : null
             }
+          />
+        </div>
+
+        {/* Player Bar (Bottom - Chess.com style) */}
+        <div className="flex w-full max-w-[min(100%,calc(100vh-140px),860px)] items-center justify-between px-1 py-1">
+          <div className="flex items-center gap-2.5">
+            {myAvatarUrl ? (
+              <img
+                src={myAvatarUrl}
+                alt={myName}
+                className="h-8 w-8 rounded-lg border border-primary/40 object-cover"
+              />
+            ) : (
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/40 bg-card font-serif text-xs font-bold text-primary">
+                {myName.slice(0, 2).toUpperCase()}
+              </div>
+            )}
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-foreground">{myName}</span>
+              <span className="text-sm" title="Your region">
+                {myFlag}
+              </span>
+              {isMyTurn && status === 'playing' && !opponentLeft && (
+                <span className="ml-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                  Your Turn
+                </span>
+              )}
+            </div>
+          </div>
+          <span
+            className={cn(
+              'h-2.5 w-2.5 rounded-full border',
+              playerColor === 'white' ? 'border-border bg-ivory' : 'border-border/80 bg-ink',
+            )}
           />
         </div>
       </div>
