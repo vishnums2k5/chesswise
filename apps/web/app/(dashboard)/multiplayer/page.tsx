@@ -233,7 +233,7 @@ export default function MultiplayerPage() {
 
         <div
           className={cn(
-            'transition-opacity duration-300',
+            'relative aspect-square w-full max-w-[min(100%,calc(100vh-190px),780px)] transition-opacity duration-300',
             status === 'waiting' ? 'pointer-events-none opacity-40' : 'opacity-100',
           )}
         >
