@@ -10,7 +10,7 @@ const prisma = new PrismaClient({
 });
 
 const REDIS_URL = process.env.REDIS_URL ?? 'redis://localhost:6379';
-const ANALYSIS_DEPTH = parseInt(process.env.ANALYSIS_DEPTH ?? '14');
+const ANALYSIS_DEPTH = parseInt(process.env.ANALYSIS_DEPTH ?? '10');
 
 let _gameQueue: Queue | null = null;
 export function getGameQueue(): Queue {
