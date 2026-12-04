@@ -54,6 +54,24 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  // Cache hit: reuse already-analyzed game with identical PGN for this user
+  const existingAnalyzed = await prisma.game.findFirst({
+    where: {
+      userId: dbUser.id,
+      pgn: pgn.trim(),
+      status: { in: ['ANALYSIS_COMPLETE', 'EXPLANATION_READY', 'PROFILE_UPDATED'] },
+    },
+    select: { id: true, status: true },
+    orderBy: { analyzedAt: 'desc' },
+  });
+
+  if (existingAnalyzed) {
+    return NextResponse.json(
+      { game: existingAnalyzed, queued: false, cached: true },
+      { status: 200 },
+    );
+  }
+
   // Create the game record
   const game = await prisma.game.create({
     data: {
