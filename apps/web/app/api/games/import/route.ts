@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
 
   if (existingAnalyzed) {
     return NextResponse.json(
-      { game: existingAnalyzed, queued: false, cached: true },
+      { gameId: existingAnalyzed.id, status: existingAnalyzed.status, queued: false, cached: true },
       { status: 200 },
     );
   }
