@@ -102,82 +102,91 @@ function EvalGraph({
         </span>
       </div>
 
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="h-28 w-full overflow-hidden rounded-lg bg-background/50"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="whiteAdvantage" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#C9A24B" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#C9A24B" stopOpacity="0.05" />
-          </linearGradient>
-          <linearGradient id="blackAdvantage" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#9B3B3B" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#9B3B3B" stopOpacity="0.35" />
-          </linearGradient>
-        </defs>
+      <div className="relative h-28 w-full overflow-hidden rounded-lg bg-background/50">
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="whiteAdvantage" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#C9A24B" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#C9A24B" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="blackAdvantage" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#9B3B3B" stopOpacity="0.05" />
+              <stop offset="100%" stopColor="#9B3B3B" stopOpacity="0.35" />
+            </linearGradient>
+          </defs>
 
-        {/* Centre equality line */}
-        <line
-          x1={0}
-          y1={H / 2}
-          x2={W}
-          y2={H / 2}
-          stroke="#3b4252"
-          strokeWidth="0.5"
-          strokeDasharray="1 2"
-        />
+          {/* Centre equality line */}
+          <line
+            x1={0}
+            y1={H / 2}
+            x2={W}
+            y2={H / 2}
+            stroke="#3b4252"
+            strokeWidth="1"
+            strokeDasharray="4 4"
+            vectorEffect="non-scaling-stroke"
+          />
 
-        {/* Advantage areas */}
-        <path d={areaWhiteD} fill="url(#whiteAdvantage)" />
-        <path d={areaBlackD} fill="url(#blackAdvantage)" />
+          {/* Advantage areas */}
+          <path d={areaWhiteD} fill="url(#whiteAdvantage)" />
+          <path d={areaBlackD} fill="url(#blackAdvantage)" />
 
-        {/* Main curve */}
-        <path d={pathD} fill="none" stroke="#C9A24B" strokeWidth="1" strokeLinecap="round" />
+          {/* Main curve */}
+          <path
+            d={pathD}
+            fill="none"
+            stroke="#C9A24B"
+            strokeWidth="2"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
 
-        {/* Blunder & Mistake Markers */}
+          {/* Current position needle */}
+          {points[currentIdx] && (
+            <line
+              x1={points[currentIdx]!.x}
+              y1={0}
+              x2={points[currentIdx]!.x}
+              y2={H}
+              stroke="#EDE6D6"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
+
+          {/* Interactive Scrub Hotspots */}
+          {points.map((p) => (
+            <rect
+              key={p.idx}
+              x={p.x - W / Math.max(1, moves.length) / 2}
+              y={0}
+              width={W / Math.max(1, moves.length)}
+              height={H}
+              fill="transparent"
+              className="cursor-pointer"
+              onClick={() => onSeek(p.idx)}
+            />
+          ))}
+        </svg>
+
+        {/* Perfectly circular Blunder Markers (HTML overlay so they never stretch) */}
         {points
           .filter((p) => p.move.quality === 'BLUNDER')
           .map((p) => (
-            <circle
+            <button
               key={p.idx}
-              cx={p.x}
-              cy={p.y}
-              r={2}
-              fill="#9B3B3B"
-              stroke="#ffffff"
-              strokeWidth="0.4"
+              type="button"
+              onClick={() => onSeek(p.idx)}
+              title={`Move ${p.move.moveNumber}: ${p.move.san} (Blunder)`}
+              className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-[#9B3B3B] shadow-sm transition-transform hover:scale-125"
+              style={{
+                left: `${(p.x / W) * 100}%`,
+                top: `${Math.max(8, Math.min(92, (p.y / H) * 100))}%`,
+              }}
             />
           ))}
-
-        {/* Current position needle */}
-        {points[currentIdx] && (
-          <line
-            x1={points[currentIdx]!.x}
-            y1={0}
-            x2={points[currentIdx]!.x}
-            y2={H}
-            stroke="#EDE6D6"
-            strokeWidth="0.75"
-            strokeDasharray="2"
-          />
-        )}
-
-        {/* Interactive Scrub Hotspots */}
-        {points.map((p) => (
-          <rect
-            key={p.idx}
-            x={p.x - W / Math.max(1, moves.length) / 2}
-            y={0}
-            width={W / Math.max(1, moves.length)}
-            height={H}
-            fill="transparent"
-            className="cursor-pointer"
-            onClick={() => onSeek(p.idx)}
-          />
-        ))}
-      </svg>
+      </div>
     </div>
   );
 }
